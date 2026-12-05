@@ -1,20 +1,28 @@
+import java.util.ArrayList;
+
 public class Power {
   private int id;
   private String name;
   private String description;
   private float cooldown;
+  private Killer killer;
+  private ArrayList<Addon> addons;
 
-  public Power(String name, String description, float cooldown) {
+  public Power(String name, String description, float cooldown, Killer killer, ArrayList<Addon> addons) {
     this.name = name;
     this.description = description;
     this.cooldown = cooldown;
+    this.killer = killer;
+    this.addons = addons;
   }
 
-  public Power(int id, String name, String description, float cooldown) {
+  public Power(int id, String name, String description, float cooldown, Killer killer, ArrayList<Addon> addons) {
     this.id = id;
     this.name = name;
     this.description = description;
     this.cooldown = cooldown;
+    this.killer = killer;
+    this.addons = addons;
   }
 
   public int getId() { return id; }
@@ -33,5 +41,11 @@ public class Power {
 
   public void setCooldown(float cooldown) { this.cooldown = cooldown; }
 
+  public Killer getKiller() {	return killer; }
 
+  public void setKiller(Killer killer) {	this.killer = killer; }
+
+  public ArrayList<Addon> getAddons() {	return addons; }
+
+  public void setAddons(ArrayList<Addon> addons) {	this.addons = addons; }
 }
