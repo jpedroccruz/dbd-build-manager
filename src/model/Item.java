@@ -8,16 +8,16 @@ public class Item {
   private String description;
   private int charges;
   private Rarity rarity;
-  private ArrayList<Addon> addons;
+  private ArrayList<ItemModifier> addons;
 
-  public Item(String name, String description, int charges, Rarity rarity, ArrayList<Addon> addons) {
+  public Item(String name, String description, int charges, Rarity rarity, ArrayList<ItemModifier> addons) {
     this.name = name;
     this.description = description;
     this.charges = charges;
     this.rarity = rarity;
   }
 
-  public Item(int id, String name, String description, int charges, Rarity rarity, ArrayList<Addon> addons) {
+  public Item(int id, String name, String description, int charges, Rarity rarity, ArrayList<ItemModifier> addons) {
     this.id = id;
     this.name = name;
     this.description = description;
@@ -45,7 +45,7 @@ public class Item {
 
   public void setRarity(Rarity rarity) { this.rarity = rarity; }
 
-  public ArrayList<Addon> getAddons() { return addons; }
+  public ArrayList<ItemModifier> getAddons() { return addons; }
 
-  public void setAddons(ArrayList<Addon> addons) { this.addons = addons; }
+  public void setAddons(ArrayList<ItemModifier> addons) { this.addons = addons; }
 }

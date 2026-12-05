@@ -6,9 +6,9 @@ public class Power {
   private String description;
   private float cooldown;
   private Killer killer;
-  private ArrayList<Addon> addons;
+  private ArrayList<PowerModifier> addons;
 
-  public Power(String name, String description, float cooldown, Killer killer, ArrayList<Addon> addons) {
+  public Power(String name, String description, float cooldown, Killer killer, ArrayList<PowerModifier> addons) {
     this.name = name;
     this.description = description;
     this.cooldown = cooldown;
@@ -16,7 +16,7 @@ public class Power {
     this.addons = addons;
   }
 
-  public Power(int id, String name, String description, float cooldown, Killer killer, ArrayList<Addon> addons) {
+  public Power(int id, String name, String description, float cooldown, Killer killer, ArrayList<PowerModifier> addons) {
     this.id = id;
     this.name = name;
     this.description = description;
@@ -45,7 +45,7 @@ public class Power {
 
   public void setKiller(Killer killer) {	this.killer = killer; }
 
-  public ArrayList<Addon> getAddons() {	return addons; }
+  public ArrayList<PowerModifier> getAddons() {	return addons; }
 
-  public void setAddons(ArrayList<Addon> addons) {	this.addons = addons; }
+  public void setAddons(ArrayList<PowerModifier> addons) {	this.addons = addons; }
 }
