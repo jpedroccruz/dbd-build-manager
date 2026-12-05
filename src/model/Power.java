@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.List;
 
 public class Power {
   private int id;
@@ -6,23 +7,23 @@ public class Power {
   private String description;
   private float cooldown;
   private Killer killer;
-  private ArrayList<PowerModifier> addons;
+  private List<PowerModifier> addons;
 
-  public Power(String name, String description, float cooldown, Killer killer, ArrayList<PowerModifier> addons) {
+  public Power(String name, String description, float cooldown, Killer killer, List<PowerModifier> addons) {
     this.name = name;
     this.description = description;
     this.cooldown = cooldown;
     this.killer = killer;
-    this.addons = addons;
+    this.addons = new ArrayList<PowerModifier>(addons);
   }
 
-  public Power(int id, String name, String description, float cooldown, Killer killer, ArrayList<PowerModifier> addons) {
+  public Power(int id, String name, String description, float cooldown, Killer killer, List<PowerModifier> addons) {
     this.id = id;
     this.name = name;
     this.description = description;
     this.cooldown = cooldown;
     this.killer = killer;
-    this.addons = addons;
+    this.addons = new ArrayList<PowerModifier>(addons);
   }
 
   public int getId() { return id; }
@@ -45,7 +46,7 @@ public class Power {
 
   public void setKiller(Killer killer) {	this.killer = killer; }
 
-  public ArrayList<PowerModifier> getAddons() {	return addons; }
+  public List<PowerModifier> getAddons() {	return addons; }
 
-  public void setAddons(ArrayList<PowerModifier> addons) {	this.addons = addons; }
+  public void setAddons(List<PowerModifier> addons) {	this.addons = new ArrayList<PowerModifier>(addons); }
 }

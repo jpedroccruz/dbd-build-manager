@@ -16,5 +16,5 @@ public class SurvivorPerk extends Perk {
 
   public Survivor getSurvivor() { return survivor; }
 
-  public void setSurvivor(Survivor Survivor) { this.survivor = Survivor; }
+  public void setSurvivor(Survivor survivor) { this.survivor = survivor; }
 }

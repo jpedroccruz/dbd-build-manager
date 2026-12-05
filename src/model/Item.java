@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.List;
 
 import enums.Rarity;
 
@@ -8,21 +9,23 @@ public class Item {
   private String description;
   private int charges;
   private Rarity rarity;
-  private ArrayList<ItemModifier> addons;
+  private List<ItemModifier> addons;
 
-  public Item(String name, String description, int charges, Rarity rarity, ArrayList<ItemModifier> addons) {
+  public Item(String name, String description, int charges, Rarity rarity, List<ItemModifier> addons) {
     this.name = name;
     this.description = description;
     this.charges = charges;
     this.rarity = rarity;
+    this.addons = new ArrayList<ItemModifier>(addons);
   }
 
-  public Item(int id, String name, String description, int charges, Rarity rarity, ArrayList<ItemModifier> addons) {
+  public Item(int id, String name, String description, int charges, Rarity rarity, List<ItemModifier> addons) {
     this.id = id;
     this.name = name;
     this.description = description;
     this.charges = charges;
     this.rarity = rarity;
+    this.addons = new ArrayList<ItemModifier>(addons);
   }
 
   public int getId() { return id; }
@@ -45,7 +48,8 @@ public class Item {
 
   public void setRarity(Rarity rarity) { this.rarity = rarity; }
 
-  public ArrayList<ItemModifier> getAddons() { return addons; }
+  public List<ItemModifier> getAddons() { return addons; }
 
-  public void setAddons(ArrayList<ItemModifier> addons) { this.addons = addons; }
+  public void setAddons(List<ItemModifier> addons) { this.addons = new ArrayList<ItemModifier>(addons);
+ }
 }
