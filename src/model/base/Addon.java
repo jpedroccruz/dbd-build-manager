@@ -6,6 +6,19 @@ public abstract class Addon {
   private String description;
   private Rarity rarity;
 
+  public Addon(String name, String description, Rarity rarity) {
+    this.name = name;
+    this.description = description;
+    this.rarity = rarity;
+  }
+
+  public Addon(int id, String name, String description, Rarity rarity) {
+    this.id = id;
+    this.name = name;
+    this.description = description;
+    this.rarity = rarity;
+  }
+
   public int getId() { return id; }
 
   public void setId(int id) { this.id = id; }

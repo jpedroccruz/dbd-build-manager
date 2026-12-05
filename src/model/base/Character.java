@@ -6,6 +6,23 @@ public abstract class Character {
   private String chapter;
   private boolean isDLCCharacter;
 
+  public Character(String name, String description, String lore, String chapter, boolean isDLCCharacter) {
+    this.name = name;
+    this.description = description;
+    this.lore = lore;
+    this.chapter = chapter;
+    this.isDLCCharacter = isDLCCharacter;
+  }
+
+  public Character(int id, String name, String description, String lore, String chapter, boolean isDLCCharacter) {
+    this.id = id;
+    this.name = name;
+    this.description = description;
+    this.lore = lore;
+    this.chapter = chapter;
+    this.isDLCCharacter = isDLCCharacter;
+  }
+
   public int getId() { return id; }
 
   public void setId(int id) { this.id = id; }

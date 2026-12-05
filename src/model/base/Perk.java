@@ -3,6 +3,17 @@ public abstract class Perk {
   private String name;
   private String description;
 
+  public Perk(String name, String description) {
+    this.name = name;
+    this.description = description;
+  }
+
+  public Perk(int id, String name, String description) {
+    this.id = id;
+    this.name = name;
+    this.description = description;
+  }
+
   public int getId() { return id; }
 
   public void setId(int id) { this.id = id; }
