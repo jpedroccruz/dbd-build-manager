@@ -5,5 +5,6 @@ public enum Rarity {
   UNCOMMON,
   RARE,
   VERY_RARE,
-  ULTRA_RARE
+  ULTRA_RARE,
+  EVENT
 }
