@@ -61,6 +61,14 @@ public class Killer extends Character {
     perks.add(newPerk);
   }
 
+  public void removePerk(KillerPerk perk) {
+    if (perk == null)
+      throw new IllegalCallerException("Perk needs to be valid.");
+
+    if (!perks.remove(perk))
+      throw new IllegalStateException("This perk is not registered for this killer.");
+  }
+
   public Power getPower() {	return power; }
 
   public void setPower(Power power) {
