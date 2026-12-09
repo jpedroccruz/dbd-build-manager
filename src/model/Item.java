@@ -1,9 +1,6 @@
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
-
 import enums.Rarity;
 
 public class Item {
@@ -12,14 +9,14 @@ public class Item {
   private String description;
   private int charges;
   private Rarity rarity;
-  private List<ItemModifier> addons;
+  private final List<ItemModifier> addons = new ArrayList<>();
 
   public Item(String name, String description, int charges, Rarity rarity, List<ItemModifier> addons) {
     setName(name);
     setDescription(description);
     setCharges(charges);
     setRarity(rarity);
-    setAddons(addons);
+    addons.forEach(this::addAddon);
   }
 
   public Item(int id, String name, String description, int charges, Rarity rarity, List<ItemModifier> addons) {
@@ -30,7 +27,7 @@ public class Item {
   public int getId() { return id; }
 
   public void setId(int id) {
-    if (id != 0)
+    if (this.id != 0)
       throw new IllegalArgumentException("Id has already been set.");
     if (id <= 0)
       throw new IllegalArgumentException("Id needs to be higher than 0.");
@@ -53,7 +50,7 @@ public class Item {
     if (description == null || description.isBlank())
       throw new IllegalArgumentException("Description needs to be valid.");
 
-    this.description = description;
+    this.description = description.trim();
   }
 
   public int getCharges() { return charges; }
@@ -76,19 +73,23 @@ public class Item {
 
   public List<ItemModifier> getAddons() { return Collections.unmodifiableList(addons); }
 
-  public void setAddons(List<ItemModifier> addons) {
-    if (addons == null)
+  public void addAddon(ItemModifier newAddon) {
+    if (newAddon == null)
       throw new IllegalArgumentException("Addons need to be valid.");
 
-    Set<Integer> ids = new HashSet<>();
     for (ItemModifier addon : addons) {
-      if (addon == null)
-        throw new IllegalArgumentException("All Addons need to be valid.");
-
-      if (!ids.add((addon.getId())))
-        throw new IllegalArgumentException("Addon repeated not allowed.");
+      if (addon.getName().equalsIgnoreCase(newAddon.getName()))
+        throw new IllegalArgumentException("You can't register the same addon for this Item.");
     }
 
-    this.addons = new ArrayList<ItemModifier>(addons);
+    addons.add(newAddon);
+  }
+
+  public void removeAddon(ItemModifier addon) {
+    if (addon == null)
+      throw new IllegalCallerException("Addon needs to be valid.");
+
+    if (!addons.remove(addon))
+      throw new IllegalStateException("This addon is not registered for this killer.");
   }
 }
