@@ -7,32 +7,52 @@ public abstract class Addon {
   private Rarity rarity;
 
   public Addon(String name, String description, Rarity rarity) {
-    this.name = name;
-    this.description = description;
-    this.rarity = rarity;
+    setName(name);
+    setDescription(description);
+    setRarity(rarity);
   }
 
   public Addon(int id, String name, String description, Rarity rarity) {
-    this.id = id;
-    this.name = name;
-    this.description = description;
-    this.rarity = rarity;
+    this(name, description, rarity);
+    setId(id);
   }
 
   public int getId() { return id; }
 
-  public void setId(int id) { this.id = id; }
+  public void setId(int id) {
+    if (this.id != 0)
+      throw new IllegalArgumentException("Id has already been set.");
+    if (id <= 0)
+      throw new IllegalArgumentException("Id needs to be higher than 0.");
+
+    this.id = id;
+  }
 
   public String getName() { return name; }
 
-  public void setName(String name) { this.name = name; }
+  public void setName(String name) {
+    if (name == null || name.isBlank())
+      throw new IllegalArgumentException("Name needs to be valid.");
+
+    this.name = name.trim();
+  }
+
 
   public String getDescription() { return description; }
 
-  public void setDescription(String description) { this.description = description;
+  public void setDescription(String description) {
+    if (description == null || description.isBlank())
+      throw new IllegalArgumentException("Description needs to be valid.");
+
+    this.description = description.trim();
   }
 
   public Rarity getRarity() { return rarity; }
 
-  public void setRarity(Rarity rarity) { this.rarity = rarity; }
+  public void setRarity(Rarity rarity) {
+    if (rarity == null)
+      throw new IllegalArgumentException("Rarity needs to be valid.");
+
+    this.rarity = rarity;
+  }
 }
