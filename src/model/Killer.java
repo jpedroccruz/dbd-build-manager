@@ -13,21 +13,15 @@ public class Killer extends Character {
 
   public Killer(String name, String description, String lore, String chapter, boolean isDLCCharacter, Difficulty difficulty, float speed, Power power) {
     super(name, description, lore, chapter, isDLCCharacter);
-
-    init(difficulty, speed, power);
-  }
-
-  public Killer(int id, String name, String description, String lore, String chapter, boolean isDLCCharacter, Difficulty difficulty, float speed, Power power, List<KillerPerk> perks) {
-    super(id, name, description, lore, chapter, isDLCCharacter);
-
-    init(difficulty, speed, power);
-    perks.forEach(this::addPerk);
-  }
-
-  private void init(Difficulty difficulty, float speed, Power power) {
     setDifficulty(difficulty);
     setSpeed(speed);
     setPower(power);
+  }
+
+  public Killer(int id, String name, String description, String lore, String chapter, boolean isDLCCharacter, Difficulty difficulty, float speed, Power power, List<KillerPerk> perks) {
+    this(name, description, lore, chapter, isDLCCharacter, difficulty, speed, power);
+    setId(id);
+    perks.forEach(this::addPerk);
   }
 
   public Difficulty getDifficulty() {	return difficulty; }
