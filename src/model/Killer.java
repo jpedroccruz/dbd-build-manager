@@ -2,6 +2,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import enums.Difficulty;
 
@@ -55,11 +56,14 @@ public class Killer extends Character {
     if (perks.size() > MAX_PERKS)
       throw new IllegalArgumentException("You can register until 3 perks for this killer.");
 
-    if (perks.contains(null))
-      throw new IllegalArgumentException("All perks need to be valid.");
+    Set<Integer> ids = new HashSet<>();
+    for (KillerPerk perk : perks) {
+      if (perk == null)
+        throw new IllegalArgumentException("All Perks need to be valid.");
 
-    if (new HashSet<>(perks).size() != perks.size())
-      throw new IllegalArgumentException("Perks need to be different.");
+      if (!ids.add((perk.getId())))
+        throw new IllegalArgumentException("Perk repeated not allowed.");
+    }
 
     this.perks = new ArrayList<KillerPerk>(perks);
   }

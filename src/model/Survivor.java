@@ -2,6 +2,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class Survivor extends Character {
   private final int MAX_PERKS = 3;
@@ -29,11 +30,14 @@ public class Survivor extends Character {
     if (perks.size() > MAX_PERKS)
       throw new IllegalArgumentException("You can register until 3 perks for this survivor.");
 
-    if (perks.contains(null))
-      throw new IllegalArgumentException("All perks need to be valid.");
+    Set<Integer> ids = new HashSet<>();
+    for (SurvivorPerk perk : perks) {
+      if (perk == null)
+        throw new IllegalArgumentException("All Perks need to be valid.");
 
-    if (new HashSet<>(perks).size() != perks.size())
-      throw new IllegalArgumentException("Perks need to be different.");
+      if (!ids.add((perk.getId())))
+        throw new IllegalArgumentException("Perk repeated not allowed.");
+    }
 
     this.perks = new ArrayList<SurvivorPerk>(perks);
   }
