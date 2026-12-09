@@ -7,41 +7,64 @@ public abstract class Character {
   private boolean isDLCCharacter;
 
   public Character(String name, String description, String lore, String chapter, boolean isDLCCharacter) {
-    this.name = name;
-    this.description = description;
-    this.lore = lore;
-    this.chapter = chapter;
-    this.isDLCCharacter = isDLCCharacter;
+    setName(name);
+    setDescription(description);
+    setLore(lore);
+    setChapter(chapter);
+    setDLCCharacter(isDLCCharacter);
   }
 
   public Character(int id, String name, String description, String lore, String chapter, boolean isDLCCharacter) {
-    this.id = id;
-    this.name = name;
-    this.description = description;
-    this.lore = lore;
-    this.chapter = chapter;
-    this.isDLCCharacter = isDLCCharacter;
+    this(name, description, lore, chapter, isDLCCharacter);
+    setId(id);
   }
 
   public int getId() { return id; }
 
-  public void setId(int id) { this.id = id; }
+  public void setId(int id) {
+    if (this.id != 0)
+      throw new IllegalArgumentException("Id has already been set.");
+    if (id <= 0)
+      throw new IllegalArgumentException("Id needs to be higher than 0.");
+
+    this.id = id;
+  }
 
   public String getName() { return name; }
 
-  public void setName(String name) { this.name = name; }
+  public void setName(String name) {
+    if (name == null || name.isBlank())
+      throw new IllegalArgumentException("Name needs to be valid.");
+
+    this.name = name.trim();
+  }
 
   public String getDescription() { return description; }
 
-  public void setDescription(String description) { this.description = description; }
+  public void setDescription(String description) {
+    if (description == null || description.isBlank())
+      throw new IllegalArgumentException("Description needs to be valid.");
+
+    this.description = description.trim();
+  }
 
   public String getLore() { return lore; }
 
-  public void setLore(String lore) { this.lore = lore; }
+  public void setLore(String lore) {
+    if (lore == null || lore.isBlank())
+      throw new IllegalArgumentException("Lore needs to be valid.");
+
+    this.lore = lore.trim();
+  }
 
   public String getChapter() { return chapter; }
 
-  public void setChapter(String chapter) { this.chapter = chapter; }
+  public void setChapter(String chapter) {
+    if (chapter == null || chapter.isBlank())
+      throw new IllegalArgumentException("Chapter needs to be valid.");
+
+    this.chapter = chapter.trim();
+  }
 
   public boolean isDLCCharacter() {
     return isDLCCharacter;
