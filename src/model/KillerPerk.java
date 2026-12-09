@@ -3,18 +3,20 @@ public class KillerPerk extends Perk {
 
   public KillerPerk(String name, String description, Killer killer) {
     super(name, description);
-
-    this.killer = killer;
+    setKiller(killer);
   }
 
 
   public KillerPerk(int id, String name, String description, Killer killer) {
     super(id, name, description);
-
-    this.killer = killer;
   }
 
   public Killer getKiller() { return killer; }
 
-  public void setKiller(Killer killer) { this.killer = killer; }
+  public void setKiller(Killer killer) {
+    if (killer == null)
+      throw new IllegalArgumentException("Killer needs to be valid.");
+
+    this.killer = killer;
+  }
 }
