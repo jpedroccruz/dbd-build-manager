@@ -4,25 +4,41 @@ public abstract class Perk {
   private String description;
 
   public Perk(String name, String description) {
-    this.name = name;
-    this.description = description;
+    setName(name);
+    setDescription(description);
   }
 
   public Perk(int id, String name, String description) {
-    this.id = id;
-    this.name = name;
-    this.description = description;
+    this(name, description);
+    setId(id);
   }
 
   public int getId() { return id; }
 
-  public void setId(int id) { this.id = id; }
+  public void setId(int id) {
+    if (this.id != 0)
+      throw new IllegalArgumentException("Id has already been set.");
+    if (id <= 0)
+      throw new IllegalArgumentException("Id needs to be higher than 0.");
+
+    this.id = id;
+  }
 
   public String getName() { return name; }
 
-  public void setName(String name) { this.name = name; }
+  public void setName(String name) {
+    if (name == null || name.isBlank())
+      throw new IllegalArgumentException("Name needs to be valid.");
+
+    this.name = name.trim();
+  }
 
   public String getDescription() { return description; }
 
-  public void setDescription(String description) { this.description = description; }
+  public void setDescription(String description) {
+    if (description == null || description.isBlank())
+      throw new IllegalArgumentException("Description needs to be valid.");
+
+    this.description = description.trim();
+  }
 }
