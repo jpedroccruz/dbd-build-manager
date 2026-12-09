@@ -91,6 +91,6 @@ public class Power {
       throw new IllegalArgumentException("Addon needs to be valid.");
 
     if (!addons.remove(addon))
-      throw new IllegalStateException("This addon is not registered for this power.")
+      throw new IllegalStateException("This addon is not registered for this power.");
   }
 }
