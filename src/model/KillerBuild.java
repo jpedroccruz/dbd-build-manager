@@ -14,18 +14,14 @@ public class KillerBuild extends Build {
 
   public KillerBuild(String title, String description, Killer killer, List<KillerPerk> perks, List<PowerModifier> addons) {
     super(title, description);
-
-    this.killer = killer;
-    this.perks = new ArrayList<KillerPerk>(perks);
-    this.addons = new ArrayList<PowerModifier>(addons);
+    setKiller(killer);
+    setPerks(perks);
+    setAddons(addons);
   }
 
   public KillerBuild(int id, String title, String description, Killer killer, List<KillerPerk> perks, List<PowerModifier> addons) {
-    super(id, title, description);
-
-    this.killer = killer;
-    this.perks = new ArrayList<KillerPerk>(perks);
-    this.addons = new ArrayList<PowerModifier>(addons);
+    this(title, description, killer, perks, addons);
+    setId(id);
   }
 
   public Killer getKiller() { return killer; }
