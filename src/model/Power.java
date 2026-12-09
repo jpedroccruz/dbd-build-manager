@@ -85,4 +85,12 @@ public class Power {
 
     addons.add(newAddon);
   }
+
+  public void removeAddon(PowerModifier addon) {
+    if (addon == null)
+      throw new IllegalArgumentException("Addon needs to be valid.");
+
+    if (!addons.remove(addon))
+      throw new IllegalStateException("This addon is not registered for this power.")
+  }
 }
