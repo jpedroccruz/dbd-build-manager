@@ -1,35 +1,32 @@
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
-
 import enums.Difficulty;
 
 public class Killer extends Character {
-  private final int MAX_PERKS = 3;
+  private static final int MAX_PERKS = 3;
 
   private Difficulty difficulty;
   private float speed;
-  private List<KillerPerk> perks;
+  private final List<KillerPerk> perks = new ArrayList<>();
   private Power power;
 
-  public Killer(String name, String description, String lore, String chapter, boolean isDLCCharacter, Difficulty difficulty, float speed, List<KillerPerk> perks, Power power) {
+  public Killer(String name, String description, String lore, String chapter, boolean isDLCCharacter, Difficulty difficulty, float speed, Power power) {
     super(name, description, lore, chapter, isDLCCharacter);
 
-    init(difficulty, speed, perks, power);
+    init(difficulty, speed, power);
   }
 
-  public Killer(int id, String name, String description, String lore, String chapter, boolean isDLCCharacter, Difficulty difficulty, float speed, List<KillerPerk> perks, Power power) {
+  public Killer(int id, String name, String description, String lore, String chapter, boolean isDLCCharacter, Difficulty difficulty, float speed, Power power, List<KillerPerk> perks) {
     super(id, name, description, lore, chapter, isDLCCharacter);
 
-    init(difficulty, speed, perks, power);
+    init(difficulty, speed, power);
+    perks.forEach(this::addPerk);
   }
 
-  public void init(Difficulty difficulty, float speed, List<KillerPerk> perks, Power power) {
+  private void init(Difficulty difficulty, float speed, Power power) {
     setDifficulty(difficulty);
     setSpeed(speed);
-    setPerks(perks);
     setPower(power);
   }
 
@@ -49,23 +46,19 @@ public class Killer extends Character {
 
   public List<KillerPerk> getPerks() { return Collections.unmodifiableList(perks); }
 
-  public void setPerks(List<KillerPerk> perks) {
-    if (perks == null)
+  public void addPerk(KillerPerk newPerk) {
+    if (newPerk == null)
       throw new IllegalArgumentException("Perks need to be valid.");
 
-    if (perks.size() > MAX_PERKS)
-      throw new IllegalArgumentException("You can register until 3 perks for this killer.");
+    if (perks.size() >= MAX_PERKS)
+      throw new IllegalStateException("You can register until 3 perks for this killer.");
 
-    Set<Integer> ids = new HashSet<>();
     for (KillerPerk perk : perks) {
-      if (perk == null)
-        throw new IllegalArgumentException("All Perks need to be valid.");
-
-      if (!ids.add((perk.getId())))
-        throw new IllegalArgumentException("Perk repeated not allowed.");
+      if (perk.getName().equalsIgnoreCase(newPerk.getName()))
+        throw new IllegalArgumentException("You can't register the same perk for this Killer.");
     }
 
-    this.perks = new ArrayList<KillerPerk>(perks);
+    perks.add(newPerk);
   }
 
   public Power getPower() {	return power; }
