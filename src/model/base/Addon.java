@@ -1,4 +1,6 @@
-import enums.Rarity;
+package model.base;
+
+import model.enums.Rarity;
 
 public abstract class Addon {
   private int id;

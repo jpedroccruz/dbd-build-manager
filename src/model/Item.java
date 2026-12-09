@@ -1,7 +1,9 @@
+package model;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import enums.Rarity;
+import model.enums.Rarity;
 
 public class Item {
   private int id;

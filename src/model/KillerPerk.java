@@ -1,3 +1,7 @@
+package model;
+
+import model.base.Perk;
+
 public class KillerPerk extends Perk {
   private Killer killer;
 

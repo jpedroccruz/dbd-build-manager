@@ -1,4 +1,7 @@
-import enums.Rarity;
+package model;
+
+import model.enums.Rarity;
+import model.base.Addon;
 
 public class PowerModifier extends Addon {
   private Power power;

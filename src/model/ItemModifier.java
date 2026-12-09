@@ -1,7 +1,10 @@
+package model;
+
 import java.util.ArrayList;
 import java.util.List;
 
-import enums.Rarity;
+import model.enums.Rarity;
+import model.base.Addon;
 
 public class ItemModifier extends Addon {
   private final List<Item> items = new ArrayList<>();

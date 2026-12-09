@@ -1,8 +1,11 @@
+package model;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import model.base.Build;
 
 public class KillerBuild extends Build {
   private final int MAX_ADDONS = 2;

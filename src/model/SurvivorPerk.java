@@ -1,3 +1,7 @@
+package model;
+
+import model.base.Perk;
+
 public class SurvivorPerk extends Perk {
   private Survivor survivor;
 

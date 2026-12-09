@@ -1,7 +1,10 @@
+package model;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import enums.Difficulty;
+import model.enums.Difficulty;
+import model.base.Character;
 
 public class Killer extends Character {
   private static final int MAX_PERKS = 3;

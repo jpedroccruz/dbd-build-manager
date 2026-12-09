@@ -1,3 +1,5 @@
+package model.base;
+
 public abstract class Build {
   private int id;
   private String title;

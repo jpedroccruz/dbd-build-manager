@@ -1,3 +1,5 @@
+package model.base;
+
 public abstract class Character {
   private int id;
   private String name;
