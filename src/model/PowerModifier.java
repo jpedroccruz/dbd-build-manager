@@ -5,17 +5,20 @@ public class PowerModifier extends Addon {
 
   public PowerModifier(String name, String description, Rarity rarity, Power power) {
     super(name, description, rarity);
-
-    this.power = power;
+    setPower(power);
   }
 
   public PowerModifier(int id, String name, String description, Rarity rarity, Power power) {
-    super(id, name, description, rarity);
-
-    this.power = power;
+    this(name, description, rarity, power);
+    setId(id);
   }
 
   public Power getPower() { return power; }
 
-  public void setPower(Power power) { this.power = power; }
+  public void setPower(Power power) {
+    if (power == null)
+      throw new IllegalArgumentException("Power needs to be valid.");
+
+    this.power = power;
+  }
 }
