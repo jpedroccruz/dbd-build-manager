@@ -1,27 +1,30 @@
+
 package model;
 
 import model.enums.Rarity;
 import model.base.Addon;
 
 public class PowerAddon extends Addon {
-  private Power power;
+  private int powerId;
 
-  public PowerAddon(String name, String description, Rarity rarity, Power power) {
+  public PowerAddon(String name, String description, Rarity rarity, int powerId) {
     super(name, description, rarity);
-    setPower(power);
+    setPowerId(powerId);
   }
 
-  public PowerAddon(int id, String name, String description, Rarity rarity, Power power) {
-    this(name, description, rarity, power);
+  public PowerAddon(int id, String name, String description, Rarity rarity, int powerId) {
+    this(name, description, rarity, powerId);
     setId(id);
   }
 
-  public Power getPower() { return power; }
+  public int getPowerId() {
+    return powerId;
+  }
 
-  public void setPower(Power power) {
-    if (power == null)
-      throw new IllegalArgumentException("Power needs to be valid.");
+  public void setPowerId(int powerId) {
+    if (powerId <= 0)
+      throw new IllegalArgumentException("Power ID needs to be valid.");
 
-    this.power = power;
+    this.powerId = powerId;
   }
 }

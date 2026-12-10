@@ -1,3 +1,4 @@
+
 package model;
 
 import java.util.ArrayList;
@@ -9,18 +10,18 @@ public class Power {
   private String name;
   private String description;
   private float cooldown;
-  private Killer killer;
+  private int killerId;
   private final List<PowerAddon> addons = new ArrayList<>();
 
-  public Power(String name, String description, float cooldown, Killer killer) {
+  public Power(String name, String description, float cooldown, int killerId) {
     setName(name);
     setDescription(description);
     setCooldown(cooldown);
-    setKiller(killer);
+    setKillerId(killerId);
   }
 
-  public Power(int id, String name, String description, float cooldown, Killer killer, List<PowerAddon> addons) {
-    this(name, description, cooldown, killer);
+  public Power(int id, String name, String description, float cooldown, int killerId, List<PowerAddon> addons) {
+    this(name, description, cooldown, killerId);
     setId(id);
     addons.forEach(this::addAddon);
   }
@@ -63,13 +64,13 @@ public class Power {
     this.cooldown = cooldown;
   }
 
-  public Killer getKiller() {	return killer; }
+  public int getKillerId() { return killerId; }
 
-  public void setKiller(Killer killer) {
-    if (killer == null)
-      throw new IllegalArgumentException("Killer needs to be valid.");
+  public void setKillerId(int killerId) {
+    if (killerId <= 0)
+      throw new IllegalArgumentException("Killer ID needs to be valid.");
 
-    this.killer = killer;
+    this.killerId = killerId;
   }
 
   public List<PowerAddon> getAddons() {

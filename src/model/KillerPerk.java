@@ -1,26 +1,29 @@
+
 package model;
 
 import model.base.Perk;
 
 public class KillerPerk extends Perk {
-  private Killer killer;
+  private int killerId;
 
-  public KillerPerk(String name, String description, Killer killer) {
+  public KillerPerk(String name, String description, int killerId) {
     super(name, description);
-    setKiller(killer);
+    setKillerId(killerId);
   }
 
-
-  public KillerPerk(int id, String name, String description, Killer killer) {
-    super(id, name, description);
+  public KillerPerk(int id, String name, String description, int killerId) {
+    this(name, description, killerId);
+    setId(id);
   }
 
-  public Killer getKiller() { return killer; }
+  public int getKillerId() {
+    return killerId;
+  }
 
-  public void setKiller(Killer killer) {
-    if (killer == null)
-      throw new IllegalArgumentException("Killer needs to be valid.");
+  public void setKillerId(int killerId) {
+    if (killerId <= 0)
+      throw new IllegalArgumentException("Killer ID needs to be valid.");
 
-    this.killer = killer;
+    this.killerId = killerId;
   }
 }
