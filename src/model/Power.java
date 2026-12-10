@@ -10,7 +10,7 @@ public class Power {
   private String description;
   private float cooldown;
   private Killer killer;
-  private final List<PowerModifier> addons = new ArrayList<>();
+  private final List<PowerAddon> addons = new ArrayList<>();
 
   public Power(String name, String description, float cooldown, Killer killer) {
     setName(name);
@@ -19,7 +19,7 @@ public class Power {
     setKiller(killer);
   }
 
-  public Power(int id, String name, String description, float cooldown, Killer killer, List<PowerModifier> addons) {
+  public Power(int id, String name, String description, float cooldown, Killer killer, List<PowerAddon> addons) {
     this(name, description, cooldown, killer);
     setId(id);
     addons.forEach(this::addAddon);
@@ -72,15 +72,15 @@ public class Power {
     this.killer = killer;
   }
 
-  public List<PowerModifier> getAddons() {
+  public List<PowerAddon> getAddons() {
     return Collections.unmodifiableList(addons);
   }
 
-  public void addAddon(PowerModifier newAddon) {
+  public void addAddon(PowerAddon newAddon) {
     if (newAddon == null)
       throw new IllegalArgumentException("Addon needs to be valid.");
 
-    for (PowerModifier addon : addons) {
+    for (PowerAddon addon : addons) {
       if (newAddon.getName().equalsIgnoreCase(addon.getName()) && newAddon.getRarity().equals(addon.getRarity()))
         throw new IllegalArgumentException("Repeated addon not allowed.");
     }
@@ -88,7 +88,7 @@ public class Power {
     addons.add(newAddon);
   }
 
-  public void removeAddon(PowerModifier addon) {
+  public void removeAddon(PowerAddon addon) {
     if (addon == null)
       throw new IllegalArgumentException("Addon needs to be valid.");
 

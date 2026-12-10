@@ -11,9 +11,9 @@ public class Item {
   private String description;
   private int charges;
   private Rarity rarity;
-  private final List<ItemModifier> addons = new ArrayList<>();
+  private final List<ItemAddon> addons = new ArrayList<>();
 
-  public Item(String name, String description, int charges, Rarity rarity, List<ItemModifier> addons) {
+  public Item(String name, String description, int charges, Rarity rarity, List<ItemAddon> addons) {
     setName(name);
     setDescription(description);
     setCharges(charges);
@@ -21,7 +21,7 @@ public class Item {
     addons.forEach(this::addAddon);
   }
 
-  public Item(int id, String name, String description, int charges, Rarity rarity, List<ItemModifier> addons) {
+  public Item(int id, String name, String description, int charges, Rarity rarity, List<ItemAddon> addons) {
     this(name, description, charges, rarity, addons);
     setId(id);
   }
@@ -73,13 +73,13 @@ public class Item {
     this.rarity = rarity;
   }
 
-  public List<ItemModifier> getAddons() { return Collections.unmodifiableList(addons); }
+  public List<ItemAddon>getAddons() { return Collections.unmodifiableList(addons); }
 
-  public void addAddon(ItemModifier newAddon) {
+  public void addAddon(ItemAddon newAddon) {
     if (newAddon == null)
       throw new IllegalArgumentException("Addons need to be valid.");
 
-    for (ItemModifier addon : addons) {
+    for (ItemAddon addon: addons) {
       if (addon.getName().equalsIgnoreCase(newAddon.getName()))
         throw new IllegalArgumentException("You can't register the same addon for this Item.");
     }
@@ -87,7 +87,7 @@ public class Item {
     addons.add(newAddon);
   }
 
-  public void removeAddon(ItemModifier addon) {
+  public void removeAddon(ItemAddon addon) {
     if (addon == null)
       throw new IllegalCallerException("Addon needs to be valid.");
 

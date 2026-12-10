@@ -13,16 +13,16 @@ public class KillerBuild extends Build {
 
   private Killer killer;
   private List<KillerPerk> perks;
-  private List<PowerModifier> addons;
+  private List<PowerAddon> addons;
 
-  public KillerBuild(String title, String description, Killer killer, List<KillerPerk> perks, List<PowerModifier> addons) {
+  public KillerBuild(String title, String description, Killer killer, List<KillerPerk> perks, List<PowerAddon> addons) {
     super(title, description);
     setKiller(killer);
     setPerks(perks);
     setAddons(addons);
   }
 
-  public KillerBuild(int id, String title, String description, Killer killer, List<KillerPerk> perks, List<PowerModifier> addons) {
+  public KillerBuild(int id, String title, String description, Killer killer, List<KillerPerk> perks, List<PowerAddon> addons) {
     this(title, description, killer, perks, addons);
     setId(id);
   }
@@ -57,11 +57,11 @@ public class KillerBuild extends Build {
     this.perks = new ArrayList<KillerPerk>(perks);
   }
 
-  public List<PowerModifier> getAddons() {
+  public List<PowerAddon> getAddons() {
     return Collections.unmodifiableList(addons);
   }
 
-  public void setAddons(List<PowerModifier> addons) {
+  public void setAddons(List<PowerAddon> addons) {
     if (addons == null)
       throw new IllegalArgumentException("Addons need to be valid.");
 
@@ -69,7 +69,7 @@ public class KillerBuild extends Build {
       throw new IllegalArgumentException("You can register until 2 addons for this build.");
 
     Set<Integer> ids = new HashSet<>();
-    for (PowerModifier addon : addons) {
+    for (PowerAddon addon : addons) {
       if (addon == null)
         throw new IllegalArgumentException("All addons need to be valid.");
 
@@ -77,6 +77,6 @@ public class KillerBuild extends Build {
         throw new IllegalArgumentException("Repeated addon not allowed.");
     }
 
-    this.addons = new ArrayList<PowerModifier>(addons);
+    this.addons = new ArrayList<PowerAddon>(addons);
   }
 }

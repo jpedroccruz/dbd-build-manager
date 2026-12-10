@@ -6,15 +6,15 @@ import java.util.List;
 import model.enums.Rarity;
 import model.base.Addon;
 
-public class ItemModifier extends Addon {
+public class ItemAddon extends Addon {
   private final List<Item> items = new ArrayList<>();
 
-  public ItemModifier(String name, String description, Rarity rarity, List<Item> items) {
+  public ItemAddon(String name, String description, Rarity rarity, List<Item> items) {
     super(name, description, rarity);
     items.forEach(this::addItem);
   }
 
-  public ItemModifier(int id, String name, String description, Rarity rarity, List<Item> items) {
+  public ItemAddon(int id, String name, String description, Rarity rarity, List<Item> items) {
     this(name, description, rarity, items);
     setId(id);
   }

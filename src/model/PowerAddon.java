@@ -3,15 +3,15 @@ package model;
 import model.enums.Rarity;
 import model.base.Addon;
 
-public class PowerModifier extends Addon {
+public class PowerAddon extends Addon {
   private Power power;
 
-  public PowerModifier(String name, String description, Rarity rarity, Power power) {
+  public PowerAddon(String name, String description, Rarity rarity, Power power) {
     super(name, description, rarity);
     setPower(power);
   }
 
-  public PowerModifier(int id, String name, String description, Rarity rarity, Power power) {
+  public PowerAddon(int id, String name, String description, Rarity rarity, Power power) {
     this(name, description, rarity, power);
     setId(id);
   }

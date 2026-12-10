@@ -13,16 +13,16 @@ public class SurvivorBuild extends Build {
 
   private Survivor survivor;
   private List<SurvivorPerk> perks;
-  private List<ItemModifier> addons;
+  private List<ItemAddon> addons;
 
-  public SurvivorBuild(String title, String description, Survivor survivor, List<SurvivorPerk> perks, List<ItemModifier> addons) {
+  public SurvivorBuild(String title, String description, Survivor survivor, List<SurvivorPerk> perks, List<ItemAddon> addons) {
     super(title, description);
     setSurvivor(survivor);
     setPerks(perks);
     setAddons(addons);
   }
 
-  public SurvivorBuild(int id, String title, String description, Survivor survivor, List<SurvivorPerk> perks, List<ItemModifier> addons) {
+  public SurvivorBuild(int id, String title, String description, Survivor survivor, List<SurvivorPerk> perks, List<ItemAddon> addons) {
     this(title, description, survivor, perks, addons);
     setId(id);
   }
@@ -57,11 +57,11 @@ public class SurvivorBuild extends Build {
     this.perks = new ArrayList<SurvivorPerk>(perks);
   }
 
-  public List<ItemModifier> getAddons() {
+  public List<ItemAddon> getAddons() {
     return Collections.unmodifiableList(addons);
   }
 
-  public void setAddons(List<ItemModifier> addons) {
+  public void setAddons(List<ItemAddon> addons) {
     if (addons == null)
       throw new IllegalArgumentException("Addons need to be valid.");
 
@@ -69,7 +69,7 @@ public class SurvivorBuild extends Build {
       throw new IllegalArgumentException("You can register until 2 addons for this build.");
 
     Set<Integer> ids = new HashSet<>();
-    for (ItemModifier addon : addons) {
+    for (ItemAddon addon : addons) {
       if (addon == null)
         throw new IllegalArgumentException("All addons need to be valid.");
 
@@ -77,6 +77,6 @@ public class SurvivorBuild extends Build {
         throw new IllegalArgumentException("Repeated addon not allowed.");
     }
 
-    this.addons = new ArrayList<ItemModifier>(addons);
+    this.addons = new ArrayList<ItemAddon>(addons);
   }
 }
