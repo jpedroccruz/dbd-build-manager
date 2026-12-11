@@ -16,6 +16,7 @@ import model.ItemAddon;
 import model.enums.Rarity;
 import util.ErrorHandler;
 import util.TxtDataBasePath;
+import util.TxtFileUtil;
 
 public class TxtFileItemDao implements ItemDao {
   private List<String> readFile() {
@@ -40,8 +41,8 @@ public class TxtFileItemDao implements ItemDao {
         for (Item item : items) {
           pw.println(
             item.getId() + "|" +
-            item.getName() + "|" +
-            item.getDescription() + "|" +
+            TxtFileUtil.escape(item.getName()) + "|" +
+            TxtFileUtil.escape(item.getDescription()) + "|" +
             item.getCharges() + "|" +
             item.getRarity().name() + "|"
           );
