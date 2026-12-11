@@ -9,18 +9,18 @@ public class Power {
   private int id;
   private String name;
   private String description;
-  private float cooldown;
+  private Float cooldown;
   private int killerId;
   private final List<PowerAddon> addons = new ArrayList<>();
 
-  public Power(String name, String description, float cooldown, int killerId) {
+  public Power(String name, String description, Float cooldown, int killerId) {
     setName(name);
     setDescription(description);
     setCooldown(cooldown);
     setKillerId(killerId);
   }
 
-  public Power(int id, String name, String description, float cooldown, int killerId, List<PowerAddon> addons) {
+  public Power(int id, String name, String description, Float cooldown, int killerId, List<PowerAddon> addons) {
     this(name, description, cooldown, killerId);
     setId(id);
     addons.forEach(this::addAddon);
@@ -55,10 +55,10 @@ public class Power {
     this.description = description.trim();
   }
 
-  public float getCooldown() { return cooldown; }
+  public Float getCooldown() { return cooldown; }
 
-  public void setCooldown(float cooldown) {
-    if (cooldown <= 0)
+  public void setCooldown(Float cooldown) {
+    if (cooldown != null && cooldown <= 0)
       throw new IllegalArgumentException("Cooldown needs to be higher than 0.");
 
     this.cooldown = cooldown;
