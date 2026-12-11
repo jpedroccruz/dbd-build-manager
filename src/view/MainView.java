@@ -63,7 +63,7 @@ public class MainView extends JFrame {
     // Barra superior com os botões de navegação
     JPanel topPanel = new JPanel(new GridLayout(1, 6, 5, 5));
     topPanel.add(createButton("Killers", e -> new KillerListView(killerService).setVisible(true)));
-    topPanel.add(createButton("Survivors", e -> showTodo("Survivors")));
+    topPanel.add(createButton("Survivors", e -> new SurvivorListView(survivorService).setVisible(true)));
     topPanel.add(createButton("Perks", e -> new PerkListView(killerPerkService, survivorPerkService, killerService, survivorService).setVisible(true)));
     topPanel.add(createButton("Items", e -> showTodo("Items")));
     topPanel.add(createButton("Addons", e -> new AddonListView(powerAddonService, itemAddonService, powerService, itemService).setVisible(true)));

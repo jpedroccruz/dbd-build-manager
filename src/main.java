@@ -27,7 +27,8 @@ public class main {
           factory.getKillerBuildDao(),
           factory.getPowerAddonDao());
 
-      SurvivorService survivorService = new SurvivorService(factory.getSurvivorDao());
+      SurvivorService survivorService = new SurvivorService(
+          factory.getSurvivorDao(), factory.getSurvivorPerkDao(), factory.getSurvivorBuildDao());
       ItemService itemService = new ItemService(factory.getItemDao());
 
       KillerPerkService killerPerkService = new KillerPerkService(
