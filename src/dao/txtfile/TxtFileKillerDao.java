@@ -17,6 +17,7 @@ import model.Power;
 import model.enums.Difficulty;
 import util.ErrorHandler;
 import util.TxtDataBasePath;
+import util.TxtFileUtil;
 
 public class TxtFileKillerDao implements KillerDao {
   private List<String> readFile() {
@@ -52,15 +53,15 @@ public class TxtFileKillerDao implements KillerDao {
 
         for (Killer killer : lista) {
           pw.println(
-            killer.getId() + ";" +
-            killer.getName() + ";" +
-            killer.getDescription() + ";" +
-            killer.getLore() + ";" +
-            killer.getChapter() + ";" +
-            killer.isDLCCharacter() + ";" +
-            killer.getDifficulty() + ";" +
-            killer.getSpeed() + ";" +
-            killer.getPower().getId() + ";"
+            killer.getId() + "|" +
+            TxtFileUtil.escape(killer.getName()) + "|" +
+            TxtFileUtil.escape(killer.getDescription()) + "|" +
+            TxtFileUtil.escape(killer.getLore()) + "|" +
+            TxtFileUtil.escape(killer.getChapter()) + "|" +
+            killer.isDLCCharacter() + "|" +
+            killer.getDifficulty() + "|" +
+            killer.getSpeed() + "|" +
+            killer.getPower().getId() + "|"
           );
         }
 
@@ -79,17 +80,20 @@ public class TxtFileKillerDao implements KillerDao {
     ArrayList<Killer> killers = new ArrayList<>();
 
     for (int i = 1; i < lines.size(); i++) {
-      String[] dados = lines.get(i).split(";");
+      if (lines.get(i).isBlank())
+        continue;
 
-      int id = Integer.parseInt(dados[0]);
-      String name = dados[1];
-      String description = dados[2];
-      String lore = dados[3];
-      String chapter = dados[4];
-      boolean isDLCCharacter = Boolean.parseBoolean(dados[5]);
-      Difficulty difficulty = Difficulty.valueOf(dados[6]);
-      float speed = Float.parseFloat(dados[7]);
-      int powerId = Integer.parseInt(dados[8]);
+      String[] data = lines.get(i).split("\\|", -1);
+
+      int id = Integer.parseInt(data[0]);
+      String name = data[1];
+      String description = data[2];
+      String lore = data[3];
+      String chapter = data[4];
+      boolean isDLCCharacter = Boolean.parseBoolean(data[5]);
+      Difficulty difficulty = Difficulty.valueOf(data[6]);
+      float speed = Float.parseFloat(data[7]);
+      int powerId = Integer.parseInt(data[8]);
 
       Power power = DaoFactory.getDaoFactory()
         .getPowerDao()

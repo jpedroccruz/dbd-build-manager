@@ -15,6 +15,7 @@ import model.Power;
 import model.PowerAddon;
 import util.ErrorHandler;
 import util.TxtDataBasePath;
+import util.TxtFileUtil;
 
 public class TxtFilePowerDao implements PowerDao {
   private List<String> readFile() {
@@ -51,9 +52,9 @@ public class TxtFilePowerDao implements PowerDao {
         for (Power power : list) {
           pw.println(
             power.getId() + "|" +
-            power.getName() + "|" +
-            power.getDescription() + "|" +
-            power.getCooldown() + "|" +
+            TxtFileUtil.escape(power.getName()) + "|" +
+            TxtFileUtil.escape(power.getDescription()) + "|" +
+            (power.getCooldown() == null ? "" : power.getCooldown()) + "|" +
             power.getKillerId() + "|"
           );
         }
@@ -67,17 +68,20 @@ public class TxtFilePowerDao implements PowerDao {
     });
   }
 
-  private ArrayList<Power> getAll() {
+  public ArrayList<Power> getAll() {
     List<String> lines = readFile();
     ArrayList<Power> powers = new ArrayList<>();
 
     for (int i = 1; i < lines.size(); i++) {
-      String[] data = lines.get(i).split("|");
+      if (lines.get(i).isBlank())
+        continue;
+
+      String[] data = lines.get(i).split("\\|", -1);
 
       int id = Integer.parseInt(data[0]);
       String name = data[1];
       String description = data[2];
-      float cooldown = Float.parseFloat(data[3]);
+      Float cooldown = data[3].isBlank() ? null : Float.parseFloat(data[3].trim());
       int killerId = Integer.parseInt(data[4]);
 
       ArrayList<PowerAddon> addons = DaoFactory.getDaoFactory()

@@ -13,6 +13,7 @@ import dao.SurvivorPerkDao;
 import model.SurvivorPerk;
 import util.ErrorHandler;
 import util.TxtDataBasePath;
+import util.TxtFileUtil;
 
 public class TxtFileSurvivorPerkDao implements SurvivorPerkDao {
   private List<String> readFile() {
@@ -49,9 +50,9 @@ public class TxtFileSurvivorPerkDao implements SurvivorPerkDao {
         for (SurvivorPerk perk : list) {
           pw.println(
             perk.getId() + "|" +
-            perk.getName() + "|" +
-            perk.getDescription() + "|" +
-            perk.getSurvivorId() + "|"
+            TxtFileUtil.escape(perk.getName()) + "|" +
+            TxtFileUtil.escape(perk.getDescription()) + "|" +
+            (perk.getSurvivorId() == null ? "" : perk.getSurvivorId()) + "|"
           );
         }
 
@@ -70,12 +71,16 @@ public class TxtFileSurvivorPerkDao implements SurvivorPerkDao {
     ArrayList<SurvivorPerk> perks = new ArrayList<>();
 
     for (int i = 1; i < lines.size(); i++) {
-      String[] data = lines.get(i).split("|");
+      if (lines.get(i).isBlank())
+        continue;
+
+      String[] data = lines.get(i).split("\\|", -1);
+
 
       int id = Integer.parseInt(data[0]);
       String name = data[1];
       String description = data[2];
-      int survivorId = Integer.parseInt(data[3]);
+      Integer survivorId = data[3].isBlank() ? null : Integer.parseInt(data[3].trim());
 
       SurvivorPerk perk = new SurvivorPerk(
         id, name, description, survivorId
@@ -92,7 +97,7 @@ public class TxtFileSurvivorPerkDao implements SurvivorPerkDao {
     ArrayList<SurvivorPerk> perks = new ArrayList<>();
 
     for (SurvivorPerk perk : getAll()) {
-      if (perk.getSurvivorId() == id) {
+      if (perk.getSurvivorId() != null && perk.getSurvivorId() == id) {
         perks.add(perk);
       }
     }

@@ -14,6 +14,7 @@ import model.PowerAddon;
 import model.enums.Rarity;
 import util.ErrorHandler;
 import util.TxtDataBasePath;
+import util.TxtFileUtil;
 
 public class TxtFilePowerAddonDao implements PowerAddonDao {
   private List<String> readFile() {
@@ -50,8 +51,8 @@ public class TxtFilePowerAddonDao implements PowerAddonDao {
         for (PowerAddon addon : list) {
           pw.println(
             addon.getId() + "|" +
-            addon.getName() + "|" +
-            addon.getDescription() + "|" +
+            TxtFileUtil.escape(addon.getName()) + "|" +
+            TxtFileUtil.escape(addon.getDescription()) + "|" +
             addon.getRarity() + "|" +
             addon.getPowerId() + "|"
           );
@@ -72,7 +73,11 @@ public class TxtFilePowerAddonDao implements PowerAddonDao {
     ArrayList<PowerAddon> addons = new ArrayList<>();
 
     for (int i = 1; i < lines.size(); i++) {
-      String[] data = lines.get(i).split("|");
+      if (lines.get(i).isBlank())
+        continue;
+
+      String[] data = lines.get(i).split("\\|", -1);
+
 
       int id = Integer.parseInt(data[0]);
       String name = data[1];

@@ -54,7 +54,8 @@ public class TxtFileKillerBuildAddonDao implements KillerBuildAddonDao {
       if (lines.get(i).isBlank())
         continue;
 
-      String[] data = lines.get(i).split("|");
+      String[] data = lines.get(i).split("\\|", -1);
+
 
       relations.add(new String[] {
         data[0],

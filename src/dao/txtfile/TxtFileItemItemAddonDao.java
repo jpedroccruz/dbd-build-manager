@@ -55,7 +55,8 @@ public class TxtFileItemItemAddonDao implements ItemItemAddonDao {
         continue;
       }
 
-      String[] data = lines.get(i).split("|");
+      String[] data = lines.get(i).split("\\|", -1);
+
 
       relations.add(new String[] {
         data[0],

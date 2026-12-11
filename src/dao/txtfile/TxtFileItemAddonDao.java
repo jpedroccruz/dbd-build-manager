@@ -15,6 +15,7 @@ import model.ItemAddon;
 import model.enums.Rarity;
 import util.ErrorHandler;
 import util.TxtDataBasePath;
+import util.TxtFileUtil;
 
 public class TxtFileItemAddonDao implements ItemAddonDao {
 
@@ -40,8 +41,8 @@ public class TxtFileItemAddonDao implements ItemAddonDao {
         for (ItemAddon addon : addons) {
           pw.println(
             addon.getId() + "|" +
-            addon.getName() + "|" +
-            addon.getDescription() + "|" +
+            TxtFileUtil.escape(addon.getName()) + "|" +
+            TxtFileUtil.escape(addon.getDescription()) + "|" +
             addon.getRarity().name() + "|"
           );
         }
@@ -77,7 +78,7 @@ public class TxtFileItemAddonDao implements ItemAddonDao {
         continue;
       }
 
-      String[] data = lines.get(i).split("|", -1);
+      String[] data = lines.get(i).split("\\|", -1);
 
       addons.add(new ItemAddon(
         Integer.parseInt(data[0]),

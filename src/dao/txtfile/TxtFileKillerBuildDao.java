@@ -150,7 +150,7 @@ public class TxtFileKillerBuildDao implements KillerBuildDao {
       if (lines.get(i).isBlank())
         continue;
 
-      String[] data = lines.get(i).split("|", -1);
+      String[] data = lines.get(i).split("\\|", -1);
       builds.add(buildFromData(data));
     }
 

@@ -78,7 +78,7 @@ public class TxtFileItemDao implements ItemDao {
         continue;
       }
 
-      String[] data = lines.get(i).split("|", -1);
+      String[] data = lines.get(i).split("\\|", -1);
 
       int id = Integer.parseInt(data[0]);
 

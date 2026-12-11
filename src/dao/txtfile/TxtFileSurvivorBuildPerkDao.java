@@ -78,7 +78,8 @@ public class TxtFileSurvivorBuildPerkDao implements SurvivorBuildPerkDao {
     ArrayList<String[]> relations = new ArrayList<>();
 
     for (int i = 1; i < lines.size(); i++) {
-      String[] data = lines.get(i).split("|");
+      String[] data = lines.get(i).split("\\|", -1);
+
 
       relations.add(new String[] {
         data[0],

@@ -53,7 +53,8 @@ public class TxtFileKillerBuildPerkDao implements KillerBuildPerkDao {
       if (lines.get(i).isBlank())
         continue;
 
-      String[] data = lines.get(i).split("|");
+      String[] data = lines.get(i).split("\\|", -1);
+
 
       relations.add(new String[] {
         data[0],
