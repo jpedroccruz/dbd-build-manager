@@ -52,15 +52,17 @@ public class SurvivorService {
     if (survivor == null)
       return false;
 
-    // Cascata: builds primeiro (carregam perks/addons), depois perks, por ultimo o survivor
+    // 1. Apaga Builds primeiro (isso limpa os vínculos de perks/addons no SurvivorBuildDao)
     for (SurvivorBuild build : survivorBuildDao.getBySurvivorId(id)) {
       survivorBuildDao.delete(build.getId());
     }
 
+    // 2. Apaga Perks vinculadas ao survivor
     for (SurvivorPerk perk : survivorPerkDao.getBySurvivorId(id)) {
       survivorPerkDao.delete(perk.getId());
     }
 
+    // 3. Apaga o Survivor por último
     return dao.delete(id);
   }
 

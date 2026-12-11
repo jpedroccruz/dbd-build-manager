@@ -75,38 +75,33 @@ public class KillerService {
   }
 
   public boolean delete(int id) {
-    if (id <= 0)
-      throw new IllegalArgumentException("ID needs to be valid.");
+      if (id <= 0) throw new IllegalArgumentException("ID needs to be valid.");
 
-    Killer killer = killerDao.findById(id);
-    if (killer == null)
-      return false;
+      Killer killer = killerDao.findById(id);
+      if (killer == null) return false;
 
-    for (KillerBuild build : killerBuildDao.getByKillerId(id)) {
-      killerBuildDao.delete(build.getId());
-    }
-
-    for (KillerPerk perk : killerPerkDao.getByKillerId(id)) {
-      killerPerkDao.delete(perk.getId());
-    }
-
-    Power power = killer.getPower();
-    if (power != null) {
-      for (PowerAddon addon : powerAddonDao.getByPowerId(power.getId())) {
-        powerAddonDao.delete(addon.getId());
+      for (KillerBuild build : killerBuildDao.getByKillerId(id)) {
+          killerBuildDao.delete(build.getId());
       }
-    }
 
-    // Killer antes do Power: TxtFileKillerDao.getAll() monta cada Killer com
-    // seu Power, entao o Power so pode ser apagado depois do Killer.
-    if (!killerDao.delete(id))
-      return false;
+      for (KillerPerk perk : killerPerkDao.getByKillerId(id)) {
+          killerPerkDao.delete(perk.getId());
+      }
 
-    if (power != null)
-      powerService.delete(power.getId());
+      Power power = killer.getPower();
+      if (power != null) {
+          for (PowerAddon addon : powerAddonDao.getByPowerId(power.getId())) {
+              powerAddonDao.delete(addon.getId());
+          }
+      }
 
-    return true;
+      if (!killerDao.delete(id)) return false;
+
+      if (power != null) powerService.delete(power.getId());
+
+      return true;
   }
+
 
   private void validateKiller(Killer killer, boolean isCreate) {
     if (killer == null)
