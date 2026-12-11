@@ -20,6 +20,7 @@ import model.SurvivorPerk;
 import model.ItemAddon;
 import util.ErrorHandler;
 import util.TxtDataBasePath;
+import util.TxtFileUtil;
 
 public class TxtFileSurvivorBuildDao implements SurvivorBuildDao {
 
@@ -56,8 +57,8 @@ public class TxtFileSurvivorBuildDao implements SurvivorBuildDao {
         for (SurvivorBuild build : builds) {
           pw.println(
             build.getId() + "|" +
-            build.getTitle() + "|" +
-            build.getDescription() + "|" +
+            TxtFileUtil.escape(build.getTitle()) + "|" +
+            TxtFileUtil.escape(build.getDescription()) + "|" +
             build.getSurvivorId() + "|" +
             build.getItemId() + "|"
           );

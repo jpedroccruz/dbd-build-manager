@@ -19,6 +19,7 @@ import model.KillerPerk;
 import model.PowerAddon;
 import util.ErrorHandler;
 import util.TxtDataBasePath;
+import util.TxtFileUtil;
 
 public class TxtFileKillerBuildDao implements KillerBuildDao {
 
@@ -55,8 +56,8 @@ public class TxtFileKillerBuildDao implements KillerBuildDao {
         for (KillerBuild build : builds) {
           pw.println(
             build.getId() + "|" +
-            build.getTitle() + "|" +
-            build.getDescription() + "|" +
+            TxtFileUtil.escape(build.getTitle()) + "|" +
+            TxtFileUtil.escape(build.getDescription()) + "|" +
             build.getKillerId() + "|"
           );
         }
