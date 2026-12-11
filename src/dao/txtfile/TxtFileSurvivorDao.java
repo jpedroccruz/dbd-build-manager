@@ -15,6 +15,7 @@ import model.Survivor;
 import model.SurvivorPerk;
 import util.ErrorHandler;
 import util.TxtDataBasePath;
+import util.TxtFileUtil;
 
 public class TxtFileSurvivorDao implements SurvivorDao {
   private List<String> readFile() {
@@ -51,10 +52,10 @@ public class TxtFileSurvivorDao implements SurvivorDao {
         for (Survivor survivor : list) {
           pw.println(
             survivor.getId() + "|" +
-            survivor.getName() + "|" +
-            survivor.getDescription() + "|" +
-            survivor.getLore() + "|" +
-            survivor.getChapter() + "|" +
+            TxtFileUtil.escape(survivor.getName()) + "|" +
+            TxtFileUtil.escape(survivor.getDescription()) + "|" +
+            TxtFileUtil.escape(survivor.getLore()) + "|" +
+            TxtFileUtil.escape(survivor.getChapter()) + "|" +
             survivor.isDLCCharacter() + "|"
           );
         }
@@ -74,6 +75,9 @@ public class TxtFileSurvivorDao implements SurvivorDao {
     ArrayList<Survivor> survivors = new ArrayList<>();
 
     for (int i = 1; i < lines.size(); i++) {
+      if (lines.get(i).isBlank())
+        continue;
+
       String[] data = lines.get(i).split("\\|", -1);
 
 
