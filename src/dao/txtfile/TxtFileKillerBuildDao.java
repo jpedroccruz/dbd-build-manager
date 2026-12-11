@@ -21,15 +21,9 @@ import util.ErrorHandler;
 import util.TxtDataBasePath;
 import util.TxtFileUtil;
 
-public class TxtFileKillerBuildDao implements KillerBuildDao {
-
-  private List<String> readFile() {
-    return ErrorHandler.handle(() ->
-      Files.readAllLines(
-        Paths.get(TxtDataBasePath.KILLER_BUILD),
-        StandardCharsets.UTF_8
-      )
-    );
+public class TxtFileKillerBuildDao extends TxtFileGenericDao implements KillerBuildDao {
+  public TxtFileKillerBuildDao(String FILE_PATH) {
+    super(FILE_PATH);
   }
 
   private int getNewId(ArrayList<KillerBuild> builds) {
@@ -89,10 +83,9 @@ public class TxtFileKillerBuildDao implements KillerBuildDao {
     for (int perkId : buildPerkDao.getPerkIdsByBuildId(id)) {
       KillerPerk perk = perkDao.findById(perkId);
 
-      if (perk == null)
-        throw new IllegalStateException("Perk not found: " + perkId);
-
-      perks.add(perk);
+      if (perk != null) {
+        perks.add(perk);
+      }
     }
 
     ArrayList<PowerAddon> addons = new ArrayList<>();
@@ -100,10 +93,9 @@ public class TxtFileKillerBuildDao implements KillerBuildDao {
     for (int addonId : buildAddonDao.getAddonIdsByBuildId(id)) {
       PowerAddon addon = addonDao.findById(addonId);
 
-      if (addon == null)
-        throw new IllegalStateException("Power addon not found: " + addonId);
-
-      addons.add(addon);
+      if (addon != null) {
+        addons.add(addon);
+      }
     }
 
     return new KillerBuild(
@@ -229,16 +221,13 @@ public class TxtFileKillerBuildDao implements KillerBuildDao {
   @Override
   public boolean delete(int id) {
     ArrayList<KillerBuild> builds = getAll();
-
     for (int i = 0; i < builds.size(); i++) {
       if (builds.get(i).getId() == id) {
         deleteAssociations(id);
         builds.remove(i);
-
         return saveOnFile(builds);
       }
     }
-
     return false;
   }
 }

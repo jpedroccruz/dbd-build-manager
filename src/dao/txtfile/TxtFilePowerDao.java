@@ -17,14 +17,9 @@ import util.ErrorHandler;
 import util.TxtDataBasePath;
 import util.TxtFileUtil;
 
-public class TxtFilePowerDao implements PowerDao {
-  private List<String> readFile() {
-    return ErrorHandler.handle(() ->
-      Files.readAllLines(
-        Paths.get(TxtDataBasePath.POWER),
-        StandardCharsets.UTF_8
-      )
-    );
+public class TxtFilePowerDao extends TxtFileGenericDao implements PowerDao {
+  public TxtFilePowerDao(String FILE_PATH) {
+    super(FILE_PATH);
   }
 
   private int getNewId(ArrayList<Power> list) {

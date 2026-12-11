@@ -12,14 +12,9 @@ import dao.KillerBuildPerkDao;
 import util.ErrorHandler;
 import util.TxtDataBasePath;
 
-public class TxtFileKillerBuildPerkDao implements KillerBuildPerkDao {
-  private List<String> readFile() {
-    return ErrorHandler.handle(() ->
-      Files.readAllLines(
-        Paths.get(TxtDataBasePath.KILLER_BUILD_PERK),
-        StandardCharsets.UTF_8
-      )
-    );
+public class TxtFileKillerBuildPerkDao extends TxtFileGenericDao implements KillerBuildPerkDao {
+  public TxtFileKillerBuildPerkDao(String FILE_PATH) {
+    super(FILE_PATH);
   }
 
   private boolean saveOnFile(ArrayList<String[]> relations) {

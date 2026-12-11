@@ -17,14 +17,9 @@ import util.ErrorHandler;
 import util.TxtDataBasePath;
 import util.TxtFileUtil;
 
-public class TxtFileSurvivorDao implements SurvivorDao {
-  private List<String> readFile() {
-    return ErrorHandler.handle(() ->
-      Files.readAllLines(
-        Paths.get(TxtDataBasePath.SURVIVOR),
-        StandardCharsets.UTF_8
-      )
-    );
+public class TxtFileSurvivorDao extends TxtFileGenericDao implements SurvivorDao {
+  public TxtFileSurvivorDao(String FILE_PATH) {
+    super(FILE_PATH);
   }
 
   private int getNewId(ArrayList<Survivor> list) {

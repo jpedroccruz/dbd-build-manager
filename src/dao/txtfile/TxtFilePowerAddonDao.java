@@ -16,14 +16,9 @@ import util.ErrorHandler;
 import util.TxtDataBasePath;
 import util.TxtFileUtil;
 
-public class TxtFilePowerAddonDao implements PowerAddonDao {
-  private List<String> readFile() {
-    return ErrorHandler.handle(() ->
-      Files.readAllLines(
-        Paths.get(TxtDataBasePath.POWER_ADDON),
-        StandardCharsets.UTF_8
-      )
-    );
+public class TxtFilePowerAddonDao extends TxtFileGenericDao implements PowerAddonDao {
+  public TxtFilePowerAddonDao(String FILE_PATH) {
+    super(FILE_PATH);
   }
 
   private int getNewId(ArrayList<PowerAddon> list) {

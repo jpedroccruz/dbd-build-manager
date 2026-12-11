@@ -12,15 +12,9 @@ import dao.KillerBuildAddonDao;
 import util.ErrorHandler;
 import util.TxtDataBasePath;
 
-public class TxtFileKillerBuildAddonDao implements KillerBuildAddonDao {
-
-  private List<String> readFile() {
-    return ErrorHandler.handle(() ->
-      Files.readAllLines(
-        Paths.get(TxtDataBasePath.KILLER_BUILD_ADDON),
-        StandardCharsets.UTF_8
-      )
-    );
+public class TxtFileKillerBuildAddonDao extends TxtFileGenericDao implements KillerBuildAddonDao {
+  public TxtFileKillerBuildAddonDao(String FILE_PATH) {
+    super(FILE_PATH);
   }
 
   private boolean saveOnFile(ArrayList<String[]> relations) {

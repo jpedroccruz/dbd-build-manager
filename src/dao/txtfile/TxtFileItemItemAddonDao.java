@@ -13,14 +13,9 @@ import dao.ItemItemAddonDao;
 import util.ErrorHandler;
 import util.TxtDataBasePath;
 
-public class TxtFileItemItemAddonDao implements ItemItemAddonDao {
-  private List<String> readFile() {
-    return ErrorHandler.handle(() ->
-      Files.readAllLines(
-        Paths.get(TxtDataBasePath.ITEM_ITEM_ADDON),
-        StandardCharsets.UTF_8
-      )
-    );
+public class TxtFileItemItemAddonDao extends TxtFileGenericDao implements ItemItemAddonDao {
+  public TxtFileItemItemAddonDao(String FILE_PATH) {
+    super(FILE_PATH);
   }
 
   private void saveOnFile(ArrayList<String[]> relations) {

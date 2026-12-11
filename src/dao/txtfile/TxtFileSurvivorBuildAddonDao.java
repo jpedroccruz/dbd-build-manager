@@ -13,14 +13,9 @@ import dao.SurvivorBuildAddonDao;
 import util.ErrorHandler;
 import util.TxtDataBasePath;
 
-public class TxtFileSurvivorBuildAddonDao implements SurvivorBuildAddonDao {
-  private List<String> readFile() {
-    return ErrorHandler.handle(() ->
-      Files.readAllLines(
-        Paths.get(TxtDataBasePath.SURVIVOR_BUILD_ADDON),
-        StandardCharsets.UTF_8
-      )
-    );
+public class TxtFileSurvivorBuildAddonDao extends TxtFileGenericDao implements SurvivorBuildAddonDao {
+  public TxtFileSurvivorBuildAddonDao(String FILE_PATH) {
+    super(FILE_PATH);
   }
 
   private boolean saveOnFile(ArrayList<String[]> relations) {

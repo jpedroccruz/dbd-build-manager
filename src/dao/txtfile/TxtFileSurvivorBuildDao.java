@@ -22,15 +22,9 @@ import util.ErrorHandler;
 import util.TxtDataBasePath;
 import util.TxtFileUtil;
 
-public class TxtFileSurvivorBuildDao implements SurvivorBuildDao {
-
-  private List<String> readFile() {
-    return ErrorHandler.handle(() ->
-      Files.readAllLines(
-        Paths.get(TxtDataBasePath.SURVIVOR_BUILD),
-        StandardCharsets.UTF_8
-      )
-    );
+public class TxtFileSurvivorBuildDao extends TxtFileGenericDao implements SurvivorBuildDao {
+  public TxtFileSurvivorBuildDao(String FILE_PATH) {
+    super(FILE_PATH);
   }
 
   private int getNewId(ArrayList<SurvivorBuild> builds) {
@@ -92,10 +86,9 @@ public class TxtFileSurvivorBuildDao implements SurvivorBuildDao {
     for (int perkId : buildPerkDao.getPerkIdsByBuildId(id)) {
       SurvivorPerk perk = perkDao.findById(perkId);
 
-      if (perk == null)
-        throw new IllegalStateException("Perk not found: " + perkId);
-
-      perks.add(perk);
+      if (perk != null) {
+        perks.add(perk);
+      }
     }
 
     ArrayList<ItemAddon> addons = new ArrayList<>();
@@ -103,10 +96,9 @@ public class TxtFileSurvivorBuildDao implements SurvivorBuildDao {
     for (int addonId : buildAddonDao.getAddonIdsByBuildId(id)) {
       ItemAddon addon = addonDao.findById(addonId);
 
-      if (addon == null)
-        throw new IllegalStateException("Addon not found: " + addonId);
-
-      addons.add(addon);
+      if (addon != null) {
+        addons.add(addon);
+      }
     }
 
     return new SurvivorBuild(
@@ -234,16 +226,13 @@ public class TxtFileSurvivorBuildDao implements SurvivorBuildDao {
   @Override
   public boolean delete(int id) {
     ArrayList<SurvivorBuild> builds = getAll();
-
     for (int i = 0; i < builds.size(); i++) {
       if (builds.get(i).getId() == id) {
         deleteAssociations(id);
         builds.remove(i);
-
         return saveOnFile(builds);
       }
     }
-
     return false;
   }
 }

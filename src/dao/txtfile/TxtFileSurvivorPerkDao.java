@@ -15,14 +15,9 @@ import util.ErrorHandler;
 import util.TxtDataBasePath;
 import util.TxtFileUtil;
 
-public class TxtFileSurvivorPerkDao implements SurvivorPerkDao {
-  private List<String> readFile() {
-    return ErrorHandler.handle(() ->
-      Files.readAllLines(
-        Paths.get(TxtDataBasePath.SURVIVOR_PERK),
-        StandardCharsets.UTF_8
-      )
-    );
+public class TxtFileSurvivorPerkDao extends TxtFileGenericDao implements SurvivorPerkDao {
+  public TxtFileSurvivorPerkDao(String FILE_PATH) {
+    super(FILE_PATH);
   }
 
   private int getNewId(ArrayList<SurvivorPerk> list) {

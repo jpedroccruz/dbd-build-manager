@@ -18,14 +18,9 @@ import util.ErrorHandler;
 import util.TxtDataBasePath;
 import util.TxtFileUtil;
 
-public class TxtFileItemDao implements ItemDao {
-  private List<String> readFile() {
-    return ErrorHandler.handle(() ->
-      Files.readAllLines(
-        Paths.get(TxtDataBasePath.ITEM),
-        StandardCharsets.UTF_8
-      )
-    );
+public class TxtFileItemDao extends TxtFileGenericDao implements ItemDao {
+  public TxtFileItemDao(String FILE_PATH) {
+    super(FILE_PATH);
   }
 
   private void saveOnFile(ArrayList<Item> items) {

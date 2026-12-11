@@ -19,14 +19,9 @@ import util.ErrorHandler;
 import util.TxtDataBasePath;
 import util.TxtFileUtil;
 
-public class TxtFileKillerDao implements KillerDao {
-  private List<String> readFile() {
-    return ErrorHandler.handle(() ->
-      Files.readAllLines(
-        Paths.get(TxtDataBasePath.KILLER),
-        StandardCharsets.UTF_8
-      )
-    );
+public class TxtFileKillerDao extends TxtFileGenericDao implements KillerDao {
+  public TxtFileKillerDao(String FILE_PATH) {
+    super(FILE_PATH);
   }
 
   private int getNewId(ArrayList<Killer> list) {

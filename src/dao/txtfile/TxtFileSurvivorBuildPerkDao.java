@@ -13,15 +13,9 @@ import dao.SurvivorBuildPerkDao;
 import util.ErrorHandler;
 import util.TxtDataBasePath;
 
-public class TxtFileSurvivorBuildPerkDao implements SurvivorBuildPerkDao {
-
-  private List<String> readFile() {
-    return ErrorHandler.handle(() ->
-      Files.readAllLines(
-        Paths.get(TxtDataBasePath.SURVIVOR_BUILD_PERK),
-        StandardCharsets.UTF_8
-      )
-    );
+public class TxtFileSurvivorBuildPerkDao extends TxtFileGenericDao implements SurvivorBuildPerkDao {
+  public TxtFileSurvivorBuildPerkDao(String FILE_PATH) {
+    super(FILE_PATH);
   }
 
   private boolean saveOnFile(ArrayList<String[]> relations) {
