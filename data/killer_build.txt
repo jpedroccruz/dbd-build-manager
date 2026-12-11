@@ -1,1 +1,1 @@
-id;title;description;killer_id;
+id|title|description|killer_id|

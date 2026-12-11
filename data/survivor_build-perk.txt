@@ -1,1 +1,1 @@
-build_id;perk_id;
+build_id|perk_id|

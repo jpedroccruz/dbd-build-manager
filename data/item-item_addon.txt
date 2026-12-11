@@ -1,1 +1,1 @@
-item_id;item_addon_id;
+item_id|item_addon_id|

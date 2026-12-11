@@ -1,1 +1,1 @@
-build_id;addon_id;
+build_id|addon_id|

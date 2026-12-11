@@ -1,1 +1,1 @@
-id;name;description;lore;chapter;isDLCCharacter;difficulty;speed;
+id|name|description|lore|chapter|isDLCCharacter|difficulty|speed|

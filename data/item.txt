@@ -1,1 +1,1 @@
-id;name;description;charges;rarity;
+id|name|description|charges|rarity|
