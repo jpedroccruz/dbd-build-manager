@@ -65,7 +65,7 @@ public class MainView extends JFrame {
     topPanel.add(createButton("Killers", e -> new KillerListView(killerService).setVisible(true)));
     topPanel.add(createButton("Survivors", e -> new SurvivorListView(survivorService).setVisible(true)));
     topPanel.add(createButton("Perks", e -> new PerkListView(killerPerkService, survivorPerkService, killerService, survivorService).setVisible(true)));
-    topPanel.add(createButton("Items", e -> showTodo("Items")));
+    topPanel.add(createButton("Items", e -> new ItemListView(itemService).setVisible(true)));
     topPanel.add(createButton("Addons", e -> new AddonListView(powerAddonService, itemAddonService, powerService, itemService).setVisible(true)));
     topPanel.add(createButton("Builds", e -> showTodo("Builds")));
     add(topPanel, BorderLayout.NORTH);
