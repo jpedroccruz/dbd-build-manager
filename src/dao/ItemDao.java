@@ -1,12 +1,5 @@
 package dao;
 
-import java.util.ArrayList;
 import model.Item;
 
-public interface ItemDao {
-  public ArrayList<Item> getAll();
-  public Item findById(int id);
-  public boolean create(Item item);
-  public boolean update(Item item);
-  public boolean delete(int id);
-}
+public interface ItemDao extends GenericDao<Item> {}
