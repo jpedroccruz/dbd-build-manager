@@ -4,9 +4,12 @@ package dao;
 import dao.txtfile.TxtFileDaoFactory;
 
 public abstract class DaoFactory {
+  private static DaoFactory instance;
 
   public static DaoFactory getDaoFactory() {
-    return new TxtFileDaoFactory();
+    if (instance == null)
+      instance = new TxtFileDaoFactory();
+    return instance;
   }
 
   public abstract ItemDao getItemDao();
