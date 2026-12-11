@@ -7,7 +7,6 @@ import java.awt.event.ActionListener;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 import service.ItemAddonService;
@@ -67,10 +66,9 @@ public class MainView extends JFrame {
     topPanel.add(createButton("Perks", e -> new PerkListView(killerPerkService, survivorPerkService, killerService, survivorService).setVisible(true)));
     topPanel.add(createButton("Items", e -> new ItemListView(itemService).setVisible(true)));
     topPanel.add(createButton("Addons", e -> new AddonListView(powerAddonService, itemAddonService, powerService, itemService).setVisible(true)));
-    topPanel.add(createButton("Builds", e -> showTodo("Builds")));
+    topPanel.add(createButton("Builds", e -> new BuildListView(killerBuildService, survivorBuildService, killerService, survivorService, itemService).setVisible(true)));
     add(topPanel, BorderLayout.NORTH);
 
-    // Área central (conteúdo será exibido aqui futuramente)
     JPanel centerPanel = new JPanel();
     centerPanel.add(new JLabel("Select an option from the menu above."));
     add(centerPanel, BorderLayout.CENTER);
@@ -83,13 +81,5 @@ public class MainView extends JFrame {
     JButton button = new JButton(text);
     button.addActionListener(action);
     return button;
-  }
-
-  private void showTodo(String module) {
-    JOptionPane.showMessageDialog(
-        this,
-        "TODO: open the " + module + " list",
-        "Coming soon",
-        JOptionPane.INFORMATION_MESSAGE);
   }
 }
