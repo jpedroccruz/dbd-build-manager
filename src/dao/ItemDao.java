@@ -9,5 +9,4 @@ public interface ItemDao {
   public boolean create(Item item);
   public boolean update(Item item);
   public boolean delete(int id);
-  public boolean deleteByItemId(int id);
 }
