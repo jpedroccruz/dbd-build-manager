@@ -106,7 +106,7 @@ public class TxtFileKillerPerkDao implements KillerPerkDao {
   }
 
   @Override
-  public KillerPerk getById(int id) {
+  public KillerPerk findById(int id) {
     for (KillerPerk perk : getAll()) {
       if (perk.getId() == id) {
         return perk;

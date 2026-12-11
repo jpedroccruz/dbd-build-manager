@@ -90,7 +90,7 @@ public class TxtFileSurvivorBuildDao implements SurvivorBuildDao {
     ArrayList<SurvivorPerk> perks = new ArrayList<>();
 
     for (int perkId : buildPerkDao.getPerkIdsByBuildId(id)) {
-      SurvivorPerk perk = perkDao.getById(perkId);
+      SurvivorPerk perk = perkDao.findById(perkId);
 
       if (perk == null)
         throw new IllegalStateException("Perk not found: " + perkId);
@@ -101,7 +101,7 @@ public class TxtFileSurvivorBuildDao implements SurvivorBuildDao {
     ArrayList<ItemAddon> addons = new ArrayList<>();
 
     for (int addonId : buildAddonDao.getAddonIdsByBuildId(id)) {
-      ItemAddon addon = addonDao.getById(addonId);
+      ItemAddon addon = addonDao.findById(addonId);
 
       if (addon == null)
         throw new IllegalStateException("Addon not found: " + addonId);
@@ -176,7 +176,7 @@ public class TxtFileSurvivorBuildDao implements SurvivorBuildDao {
   }
 
   @Override
-  public SurvivorBuild getById(int id) {
+  public SurvivorBuild findById(int id) {
     for (SurvivorBuild build : getAll()) {
       if (build.getId() == id)
         return build;

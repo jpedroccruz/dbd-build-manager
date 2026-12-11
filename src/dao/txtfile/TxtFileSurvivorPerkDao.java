@@ -106,7 +106,7 @@ public class TxtFileSurvivorPerkDao implements SurvivorPerkDao {
   }
 
   @Override
-  public SurvivorPerk getById(int id) {
+  public SurvivorPerk findById(int id) {
     for (SurvivorPerk perk : getAll()) {
       if (perk.getId() == id) {
         return perk;

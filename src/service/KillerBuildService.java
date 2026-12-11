@@ -41,7 +41,7 @@ public class KillerBuildService {
   public KillerBuild findById(int id) {
     if (id <= 0)
       throw new IllegalArgumentException("ID needs to be valid.");
-    return dao.getById(id);
+    return dao.findById(id);
   }
 
   public boolean create(KillerBuild build) {
@@ -75,13 +75,13 @@ public class KillerBuildService {
 
     // Todas as perks devem existir
     for (KillerPerk perk : build.getPerks()) {
-      if (killerPerkDao.getById(perk.getId()) == null)
+      if (killerPerkDao.findById(perk.getId()) == null)
         throw new IllegalArgumentException("Perk does not exist: " + perk.getId());
     }
 
     // Todos os PowerAddons devem existir
     for (PowerAddon addon : build.getAddons()) {
-      if (powerAddonDao.getById(addon.getId()) == null)
+      if (powerAddonDao.findById(addon.getId()) == null)
         throw new IllegalArgumentException("Power addon does not exist: " + addon.getId());
     }
 

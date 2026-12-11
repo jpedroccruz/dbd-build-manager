@@ -34,7 +34,7 @@ public class ItemAddonService {
   public ItemAddon findById(int id) {
     if (id <= 0)
       throw new IllegalArgumentException("ID needs to be valid.");
-    return dao.getById(id);
+    return dao.findById(id);
   }
 
   public boolean create(ItemAddon addon) {
@@ -71,7 +71,7 @@ public class ItemAddonService {
       throw new IllegalArgumentException("Associated addon does not exist.");
 
     for (int itemId : itemIds) {
-      if (itemDao.getById(itemId) == null)
+      if (itemDao.findById(itemId) == null)
         throw new IllegalArgumentException("Associated item does not exist: " + itemId);
     }
 
@@ -91,7 +91,7 @@ public class ItemAddonService {
     // (associações ficam na tabela de junção item-item_addon)
     if (addon.getId() > 0) {
       for (int itemId : itemItemAddonDao.getItemIdsByAddonId(addon.getId())) {
-        if (itemDao.getById(itemId) == null)
+        if (itemDao.findById(itemId) == null)
           throw new IllegalArgumentException("Associated item does not exist: " + itemId);
       }
     }

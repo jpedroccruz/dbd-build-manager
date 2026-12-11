@@ -97,7 +97,7 @@ public class TxtFileKillerDao implements KillerDao {
 
       Power power = DaoFactory.getDaoFactory()
         .getPowerDao()
-        .getById(powerId);
+        .findById(powerId);
 
       ArrayList<KillerPerk> perks = DaoFactory.getDaoFactory()
         .getKillerPerkDao()

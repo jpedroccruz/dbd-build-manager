@@ -87,7 +87,7 @@ public class TxtFileKillerBuildDao implements KillerBuildDao {
     ArrayList<KillerPerk> perks = new ArrayList<>();
 
     for (int perkId : buildPerkDao.getPerkIdsByBuildId(id)) {
-      KillerPerk perk = perkDao.getById(perkId);
+      KillerPerk perk = perkDao.findById(perkId);
 
       if (perk == null)
         throw new IllegalStateException("Perk not found: " + perkId);
@@ -98,7 +98,7 @@ public class TxtFileKillerBuildDao implements KillerBuildDao {
     ArrayList<PowerAddon> addons = new ArrayList<>();
 
     for (int addonId : buildAddonDao.getAddonIdsByBuildId(id)) {
-      PowerAddon addon = addonDao.getById(addonId);
+      PowerAddon addon = addonDao.findById(addonId);
 
       if (addon == null)
         throw new IllegalStateException("Power addon not found: " + addonId);
@@ -171,7 +171,7 @@ public class TxtFileKillerBuildDao implements KillerBuildDao {
   }
 
   @Override
-  public KillerBuild getById(int id) {
+  public KillerBuild findById(int id) {
     for (KillerBuild build : getAll()) {
       if (build.getId() == id)
         return build;

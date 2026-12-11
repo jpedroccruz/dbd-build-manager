@@ -28,7 +28,7 @@ public class SurvivorPerkService {
   public SurvivorPerk findById(int id) {
     if (id <= 0)
       throw new IllegalArgumentException("ID needs to be valid.");
-    return dao.getById(id);
+    return dao.findById(id);
   }
 
   public boolean create(SurvivorPerk perk) {
@@ -56,7 +56,7 @@ public class SurvivorPerkService {
       throw new IllegalArgumentException("Perk needs to be valid.");
 
     // Se não for universal (survivorId != null), o Survivor associado deve existir
-    if (perk.getSurvivorId() != null && survivorDao.getById(perk.getSurvivorId()) == null)
+    if (perk.getSurvivorId() != null && survivorDao.findById(perk.getSurvivorId()) == null)
       throw new IllegalArgumentException("Associated survivor does not exist.");
   }
 }

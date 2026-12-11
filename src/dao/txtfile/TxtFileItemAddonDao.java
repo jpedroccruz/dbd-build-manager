@@ -92,7 +92,7 @@ public class TxtFileItemAddonDao implements ItemAddonDao {
   }
 
   @Override
-  public ItemAddon getById(int id) {
+  public ItemAddon findById(int id) {
     for (ItemAddon addon : getAll()) {
       if (addon.getId() == id) {
         return addon;
@@ -111,7 +111,7 @@ public class TxtFileItemAddonDao implements ItemAddonDao {
       .getAddonIdsByItemId(itemId);
 
     for (int addonId : addonIds) {
-      ItemAddon addon = getById(addonId);
+      ItemAddon addon = findById(addonId);
 
       if (addon != null) {
         addons.add(addon);

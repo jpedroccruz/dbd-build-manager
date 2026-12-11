@@ -104,7 +104,7 @@ public class TxtFileSurvivorDao implements SurvivorDao {
   }
 
   @Override
-  public Survivor getById(int id) {
+  public Survivor findById(int id) {
     for (Survivor survivor : getAll()) {
       if (survivor.getId() == id) {
         return survivor;

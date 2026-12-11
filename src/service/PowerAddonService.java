@@ -28,7 +28,7 @@ public class PowerAddonService {
   public PowerAddon findById(int id) {
     if (id <= 0)
       throw new IllegalArgumentException("ID needs to be valid.");
-    return dao.getById(id);
+    return dao.findById(id);
   }
 
   public boolean create(PowerAddon addon) {
@@ -56,7 +56,7 @@ public class PowerAddonService {
       throw new IllegalArgumentException("Addon needs to be valid.");
 
     // Power associado deve existir
-    if (powerDao.getById(addon.getPowerId()) == null)
+    if (powerDao.findById(addon.getPowerId()) == null)
       throw new IllegalArgumentException("Associated power does not exist.");
   }
 }

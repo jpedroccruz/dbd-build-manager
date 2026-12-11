@@ -109,7 +109,7 @@ public class TxtFilePowerAddonDao implements PowerAddonDao {
   }
 
   @Override
-  public PowerAddon getById(int id) {
+  public PowerAddon findById(int id) {
     for (PowerAddon addon : getAll()) {
       if (addon.getId() == id) {
         return addon;

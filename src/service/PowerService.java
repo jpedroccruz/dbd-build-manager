@@ -22,7 +22,7 @@ public class PowerService {
   public Power findById(int id) {
     if (id <= 0)
       throw new IllegalArgumentException("ID needs to be valid.");
-    return dao.getById(id);
+    return dao.findById(id);
   }
 
   public Power findByKillerId(int killerId) {

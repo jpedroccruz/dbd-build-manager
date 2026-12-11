@@ -110,7 +110,7 @@ public class TxtFilePowerDao implements PowerDao {
   }
 
   @Override
-  public Power getById(int id) {
+  public Power findById(int id) {
     for (Power power : getAll()) {
       if (power.getId() == id) {
         return power;

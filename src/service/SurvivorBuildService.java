@@ -47,7 +47,7 @@ public class SurvivorBuildService {
   public SurvivorBuild findById(int id) {
     if (id <= 0)
       throw new IllegalArgumentException("ID needs to be valid.");
-    return dao.getById(id);
+    return dao.findById(id);
   }
 
   public boolean create(SurvivorBuild build) {
@@ -75,25 +75,25 @@ public class SurvivorBuildService {
       throw new IllegalArgumentException("Build needs to be valid.");
 
     // Survivor associado deve existir
-    if (survivorDao.getById(build.getSurvivorId()) == null)
+    if (survivorDao.findById(build.getSurvivorId()) == null)
       throw new IllegalArgumentException("Associated survivor does not exist.");
 
     // Todas as perks devem existir
     for (SurvivorPerk perk : build.getPerks()) {
-      if (survivorPerkDao.getById(perk.getId()) == null)
+      if (survivorPerkDao.findById(perk.getId()) == null)
         throw new IllegalArgumentException("Perk does not exist: " + perk.getId());
     }
 
     // Todos os ItemAddons devem existir
     for (ItemAddon addon : build.getAddons()) {
-      if (itemAddonDao.getById(addon.getId()) == null)
+      if (itemAddonDao.findById(addon.getId()) == null)
         throw new IllegalArgumentException("Item addon does not exist: " + addon.getId());
     }
 
     // Item associado deve existir (caso tenha sido informado)
     // e os ItemAddons devem pertencer ao Item da build
     if (build.getItemId() > 0) {
-      Item item = itemDao.getById(build.getItemId());
+      Item item = itemDao.findById(build.getItemId());
       if (item == null)
         throw new IllegalArgumentException("Associated item does not exist.");
 

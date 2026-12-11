@@ -19,7 +19,7 @@ public class ItemService {
   public Item findById(int id) {
     if (id <= 0)
       throw new IllegalArgumentException("ID needs to be valid.");
-    return dao.getById(id);
+    return dao.findById(id);
   }
 
   public boolean create(Item item) {

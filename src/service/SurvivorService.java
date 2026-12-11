@@ -27,7 +27,7 @@ public class SurvivorService {
   public Survivor findById(int id) {
     if (id <= 0)
       throw new IllegalArgumentException("ID needs to be valid.");
-    return dao.getById(id);
+    return dao.findById(id);
   }
 
   public boolean create(Survivor survivor) {
@@ -48,7 +48,7 @@ public class SurvivorService {
     if (id <= 0)
       throw new IllegalArgumentException("ID needs to be valid.");
 
-    Survivor survivor = dao.getById(id);
+    Survivor survivor = dao.findById(id);
     if (survivor == null)
       return false;
 
