@@ -1,0 +1,79 @@
+package service;
+
+import java.util.ArrayList;
+
+import dao.SurvivorBuildDao;
+import dao.SurvivorDao;
+import dao.SurvivorPerkDao;
+import model.Survivor;
+import model.SurvivorBuild;
+import model.SurvivorPerk;
+
+public class SurvivorService {
+  private final SurvivorDao dao;
+  private final SurvivorPerkDao survivorPerkDao;
+  private final SurvivorBuildDao survivorBuildDao;
+
+  public SurvivorService(SurvivorDao dao, SurvivorPerkDao survivorPerkDao, SurvivorBuildDao survivorBuildDao) {
+    this.dao = dao;
+    this.survivorPerkDao = survivorPerkDao;
+    this.survivorBuildDao = survivorBuildDao;
+  }
+
+  public ArrayList<Survivor> listAll() {
+    return dao.getAll();
+  }
+
+  public Survivor findById(int id) {
+    if (id <= 0)
+      throw new IllegalArgumentException("ID needs to be valid.");
+    return dao.getById(id);
+  }
+
+  public boolean create(Survivor survivor) {
+    validateSurvivor(survivor, true);
+    return dao.create(survivor);
+  }
+
+  public boolean update(Survivor survivor) {
+    if (survivor == null)
+      throw new IllegalArgumentException("Survivor needs to be valid.");
+    if (survivor.getId() <= 0)
+      throw new IllegalArgumentException("ID needs to be valid.");
+    validateSurvivor(survivor, false);
+    return dao.update(survivor);
+  }
+
+  public boolean delete(int id) {
+    if (id <= 0)
+      throw new IllegalArgumentException("ID needs to be valid.");
+
+    Survivor survivor = dao.getById(id);
+    if (survivor == null)
+      return false;
+
+    // Cascata: builds primeiro (carregam perks/addons), depois perks, por ultimo o survivor
+    for (SurvivorBuild build : survivorBuildDao.getBySurvivorId(id)) {
+      survivorBuildDao.delete(build.getId());
+    }
+
+    for (SurvivorPerk perk : survivorPerkDao.getBySurvivorId(id)) {
+      survivorPerkDao.delete(perk.getId());
+    }
+
+    return dao.delete(id);
+  }
+
+  private void validateSurvivor(Survivor survivor, boolean isCreate) {
+    if (survivor == null)
+      throw new IllegalArgumentException("Survivor needs to be valid.");
+
+    // Nome único (no update, ignora o próprio survivor)
+    for (Survivor existing : dao.getAll()) {
+      if (!isCreate && existing.getId() == survivor.getId())
+        continue;
+      if (existing.getName().equalsIgnoreCase(survivor.getName().trim()))
+        throw new IllegalArgumentException("A survivor with this name already exists.");
+    }
+  }
+}
