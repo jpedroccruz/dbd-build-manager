@@ -12,7 +12,7 @@ import java.util.List;
 import dao.PowerAddonDao;
 import model.PowerAddon;
 import model.enums.Rarity;
-import util.ErrorHandler;
+import util.DbWrapper;
 import util.TxtDataBasePath;
 import util.TxtFileUtil;
 
@@ -34,7 +34,7 @@ public class TxtFilePowerAddonDao extends TxtFileGenericDao implements PowerAddo
   }
 
   private boolean saveOnFile(ArrayList<PowerAddon> list) {
-    return ErrorHandler.handle(() -> {
+    return DbWrapper.handle(() -> {
       try (PrintWriter pw = new PrintWriter(
         Files.newBufferedWriter(
           Paths.get(TxtDataBasePath.POWER_ADDON),

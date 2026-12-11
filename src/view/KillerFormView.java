@@ -19,6 +19,7 @@ import model.Killer;
 import model.Power;
 import model.enums.Difficulty;
 import service.KillerService;
+import util.exceptions.BusinessException;
 
 public class KillerFormView extends JFrame {
   private final KillerService killerService;
@@ -180,7 +181,7 @@ public class KillerFormView extends JFrame {
       }
       dispose();
 
-    } catch (IllegalArgumentException ex) {
+    } catch (BusinessException ex) {
       showError(ex.getMessage());
     }
   }

@@ -11,7 +11,7 @@ import java.util.List;
 
 import dao.SurvivorPerkDao;
 import model.SurvivorPerk;
-import util.ErrorHandler;
+import util.DbWrapper;
 import util.TxtDataBasePath;
 import util.TxtFileUtil;
 
@@ -33,7 +33,7 @@ public class TxtFileSurvivorPerkDao extends TxtFileGenericDao implements Survivo
   }
 
   private boolean saveOnFile(ArrayList<SurvivorPerk> list) {
-    return ErrorHandler.handle(() -> {
+    return DbWrapper.handle(() -> {
       try (PrintWriter pw = new PrintWriter(
         Files.newBufferedWriter(
           Paths.get(TxtDataBasePath.SURVIVOR_PERK),

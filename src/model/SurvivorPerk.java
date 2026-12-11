@@ -2,6 +2,7 @@
 package model;
 
 import model.base.Perk;
+import util.exceptions.BusinessException;
 
 public class SurvivorPerk extends Perk {
   private Integer survivorId;
@@ -23,7 +24,7 @@ public class SurvivorPerk extends Perk {
   public void setSurvivorId(Integer survivorId) {
     // null = perk sem survivor vinculado (opcao "Nenhum")
     if (survivorId != null && survivorId <= 0)
-      throw new IllegalArgumentException("Survivor ID needs to be valid.");
+      throw new BusinessException("Survivor ID needs to be valid.");
 
     this.survivorId = survivorId;
   }

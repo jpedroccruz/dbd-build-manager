@@ -18,6 +18,7 @@ import service.KillerPerkService;
 import service.KillerService;
 import service.SurvivorPerkService;
 import service.SurvivorService;
+import util.exceptions.BusinessException;
 
 public class PerkDetailView extends JFrame {
   private final KillerPerkService killerPerkService;
@@ -172,7 +173,7 @@ public class PerkDetailView extends JFrame {
             "Error",
             JOptionPane.ERROR_MESSAGE);
       }
-    } catch (IllegalArgumentException ex) {
+    } catch (BusinessException ex) {
       JOptionPane.showMessageDialog(
           this,
           ex.getMessage(),

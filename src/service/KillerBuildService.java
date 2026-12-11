@@ -10,6 +10,7 @@ import model.Killer;
 import model.KillerBuild;
 import model.KillerPerk;
 import model.PowerAddon;
+import util.exceptions.BusinessException;
 
 public class KillerBuildService {
   private final KillerBuildDao dao;
@@ -34,13 +35,13 @@ public class KillerBuildService {
 
   public ArrayList<KillerBuild> listByKillerId(int killerId) {
     if (killerId <= 0)
-      throw new IllegalArgumentException("Killer ID needs to be valid.");
+      throw new BusinessException("Killer ID needs to be valid.");
     return dao.getByKillerId(killerId);
   }
 
   public KillerBuild findById(int id) {
     if (id <= 0)
-      throw new IllegalArgumentException("ID needs to be valid.");
+      throw new BusinessException("ID needs to be valid.");
     return dao.findById(id);
   }
 
@@ -51,45 +52,45 @@ public class KillerBuildService {
 
   public boolean update(KillerBuild build) {
     if (build == null)
-      throw new IllegalArgumentException("Build needs to be valid.");
+      throw new BusinessException("Build needs to be valid.");
     if (build.getId() <= 0)
-      throw new IllegalArgumentException("ID needs to be valid.");
+      throw new BusinessException("ID needs to be valid.");
     validateBuild(build);
     return dao.update(build);
   }
 
   public boolean delete(int id) {
     if (id <= 0)
-      throw new IllegalArgumentException("ID needs to be valid.");
+      throw new BusinessException("ID needs to be valid.");
     return dao.delete(id);
   }
 
   private void validateBuild(KillerBuild build) {
     if (build == null)
-      throw new IllegalArgumentException("Build needs to be valid.");
+      throw new BusinessException("Build needs to be valid.");
 
     // Killer associado deve existir
     Killer killer = killerDao.findById(build.getKillerId());
     if (killer == null)
-      throw new IllegalArgumentException("Associated killer does not exist.");
+      throw new BusinessException("Associated killer does not exist.");
 
     // Todas as perks devem existir
     for (KillerPerk perk : build.getPerks()) {
       if (killerPerkDao.findById(perk.getId()) == null)
-        throw new IllegalArgumentException("Perk does not exist: " + perk.getId());
+        throw new BusinessException("Perk does not exist: " + perk.getId());
     }
 
     // Todos os PowerAddons devem existir
     for (PowerAddon addon : build.getAddons()) {
       if (powerAddonDao.findById(addon.getId()) == null)
-        throw new IllegalArgumentException("Power addon does not exist: " + addon.getId());
+        throw new BusinessException("Power addon does not exist: " + addon.getId());
     }
 
     // PowerAddons devem pertencer ao Power do Killer da build
     int powerId = (killer.getPower() != null) ? killer.getPower().getId() : -1;
     for (PowerAddon addon : build.getAddons()) {
       if (addon.getPowerId() != powerId)
-        throw new IllegalArgumentException(
+        throw new BusinessException(
           "Power addon does not belong to the killer's power: " + addon.getId());
     }
   }

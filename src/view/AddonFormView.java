@@ -26,6 +26,7 @@ import service.ItemAddonService;
 import service.ItemService;
 import service.PowerAddonService;
 import service.PowerService;
+import util.exceptions.BusinessException;
 
 public class AddonFormView extends JFrame {
   private final PowerAddonService powerAddonService;
@@ -179,7 +180,7 @@ public class AddonFormView extends JFrame {
       if (killerMode) {
         PowerItem power = cmbPower.getItemAt(cmbPower.getSelectedIndex());
         if (power == null)
-          throw new IllegalArgumentException("Select a power.");
+          throw new BusinessException("Select a power.");
 
         PowerAddon addon = editingId > 0
             ? new PowerAddon(editingId, name, description, rarity, power.id)
@@ -218,7 +219,7 @@ public class AddonFormView extends JFrame {
       }
       dispose();
 
-    } catch (IllegalArgumentException ex) {
+    } catch (BusinessException ex) {
       showError(ex.getMessage());
     }
   }

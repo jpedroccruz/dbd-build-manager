@@ -9,8 +9,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import dao.KillerBuildPerkDao;
-import util.ErrorHandler;
+import util.DbWrapper;
 import util.TxtDataBasePath;
+import util.exceptions.BusinessException;
 
 public class TxtFileKillerBuildPerkDao extends TxtFileGenericDao implements KillerBuildPerkDao {
   public TxtFileKillerBuildPerkDao(String FILE_PATH) {
@@ -18,7 +19,7 @@ public class TxtFileKillerBuildPerkDao extends TxtFileGenericDao implements Kill
   }
 
   private boolean saveOnFile(ArrayList<String[]> relations) {
-    return ErrorHandler.handle(() -> {
+    return DbWrapper.handle(() -> {
       try (PrintWriter pw = new PrintWriter(
         Files.newBufferedWriter(
           Paths.get(TxtDataBasePath.KILLER_BUILD_PERK),
@@ -89,7 +90,7 @@ public class TxtFileKillerBuildPerkDao extends TxtFileGenericDao implements Kill
   @Override
   public boolean create(int buildId, int perkId) {
     if (buildId <= 0 || perkId <= 0)
-      throw new IllegalArgumentException("IDs need to be valid.");
+      throw new BusinessException("IDs need to be valid.");
 
     ArrayList<String[]> relations = getAllRelations();
 

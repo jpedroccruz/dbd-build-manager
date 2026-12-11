@@ -2,6 +2,7 @@
 package model;
 
 import model.enums.Rarity;
+import util.exceptions.BusinessException;
 import model.base.Addon;
 
 public class PowerAddon extends Addon {
@@ -23,7 +24,7 @@ public class PowerAddon extends Addon {
 
   public void setPowerId(int powerId) {
     if (powerId <= 0)
-      throw new IllegalArgumentException("Power ID needs to be valid.");
+      throw new BusinessException("Power ID needs to be valid.");
 
     this.powerId = powerId;
   }

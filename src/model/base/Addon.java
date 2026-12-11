@@ -1,6 +1,7 @@
 package model.base;
 
 import model.enums.Rarity;
+import util.exceptions.BusinessException;
 
 public abstract class Addon {
   private int id;
@@ -23,9 +24,9 @@ public abstract class Addon {
 
   public void setId(int id) {
     if (this.id != 0)
-      throw new IllegalArgumentException("Id has already been set.");
+      throw new BusinessException("Id has already been set.");
     if (id <= 0)
-      throw new IllegalArgumentException("Id needs to be higher than 0.");
+      throw new BusinessException("Id needs to be higher than 0.");
 
     this.id = id;
   }
@@ -34,7 +35,7 @@ public abstract class Addon {
 
   public void setName(String name) {
     if (name == null || name.isBlank())
-      throw new IllegalArgumentException("Name needs to be valid.");
+      throw new BusinessException("Name needs to be valid.");
 
     this.name = name.trim();
   }
@@ -44,7 +45,7 @@ public abstract class Addon {
 
   public void setDescription(String description) {
     if (description == null || description.isBlank())
-      throw new IllegalArgumentException("Description needs to be valid.");
+      throw new BusinessException("Description needs to be valid.");
 
     this.description = description.trim();
   }
@@ -53,7 +54,7 @@ public abstract class Addon {
 
   public void setRarity(Rarity rarity) {
     if (rarity == null)
-      throw new IllegalArgumentException("Rarity needs to be valid.");
+      throw new BusinessException("Rarity needs to be valid.");
 
     this.rarity = rarity;
   }

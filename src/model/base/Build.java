@@ -1,5 +1,7 @@
 package model.base;
 
+import util.exceptions.BusinessException;
+
 public abstract class Build {
   private int id;
   private String title;
@@ -19,9 +21,9 @@ public abstract class Build {
 
   public void setId(int id) {
     if (this.id != 0)
-      throw new IllegalArgumentException("Id has already been set.");
+      throw new BusinessException("Id has already been set.");
     if (id <= 0)
-      throw new IllegalArgumentException("Id needs to be higher than 0.");
+      throw new BusinessException("Id needs to be higher than 0.");
 
     this.id = id;
   }
@@ -30,7 +32,7 @@ public abstract class Build {
 
   public void setTitle(String title) {
     if (title == null || title.isBlank())
-      throw new IllegalArgumentException("Title needs to be valid.");
+      throw new BusinessException("Title needs to be valid.");
 
     this.title = title.trim();
   }
@@ -39,7 +41,7 @@ public abstract class Build {
 
   public void setDescription(String description) {
     if (description == null || description.isBlank())
-      throw new IllegalArgumentException("Description needs to be valid.");
+      throw new BusinessException("Description needs to be valid.");
 
     this.description = description.trim();
   }

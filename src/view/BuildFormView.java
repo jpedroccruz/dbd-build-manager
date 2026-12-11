@@ -7,6 +7,7 @@ import javax.swing.*;
 
 import model.*;
 import model.base.Build;
+import util.exceptions.BusinessException;
 
 public class BuildFormView extends JFrame {
   // Item de combo/lista: mostra o nome e guarda o objeto
@@ -191,7 +192,7 @@ public class BuildFormView extends JFrame {
       JOptionPane.showMessageDialog(this, "Build saved successfully!");
       onSuccess.run();
       dispose();
-    } catch (IllegalArgumentException ex) {
+    } catch (BusinessException ex) {
       showError(ex.getMessage());
     }
   }

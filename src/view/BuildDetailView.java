@@ -5,6 +5,7 @@ import javax.swing.*;
 
 import model.*;
 import model.base.Build;
+import util.exceptions.BusinessException;
 
 public class BuildDetailView extends JFrame {
   private final BuildListView listView;
@@ -90,7 +91,7 @@ public class BuildDetailView extends JFrame {
         JOptionPane.showMessageDialog(this, "Could not delete the build.",
             "Error", JOptionPane.ERROR_MESSAGE);
       }
-    } catch (IllegalArgumentException ex) {
+    } catch (BusinessException ex) {
       JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
     }
   }

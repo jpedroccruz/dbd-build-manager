@@ -11,6 +11,7 @@ import model.KillerBuild;
 import model.KillerPerk;
 import model.Power;
 import model.PowerAddon;
+import util.exceptions.BusinessException;
 
 public class KillerService {
   private final KillerDao killerDao;
@@ -38,7 +39,7 @@ public class KillerService {
 
   public Killer findById(int id) {
     if (id <= 0)
-      throw new IllegalArgumentException("ID needs to be valid.");
+      throw new BusinessException("ID needs to be valid.");
     return killerDao.findById(id);
   }
 
@@ -62,7 +63,7 @@ public class KillerService {
 
   public boolean update(Killer killer) {
     if (killer == null)
-      throw new IllegalArgumentException("Killer needs to be valid.");
+      throw new BusinessException("Killer needs to be valid.");
 
     validateKiller(killer, false);
 
@@ -75,7 +76,7 @@ public class KillerService {
   }
 
   public boolean delete(int id) {
-      if (id <= 0) throw new IllegalArgumentException("ID needs to be valid.");
+      if (id <= 0) throw new BusinessException("ID needs to be valid.");
 
       Killer killer = killerDao.findById(id);
       if (killer == null) return false;
@@ -105,19 +106,19 @@ public class KillerService {
 
   private void validateKiller(Killer killer, boolean isCreate) {
     if (killer == null)
-      throw new IllegalArgumentException("Killer needs to be valid.");
+      throw new BusinessException("Killer needs to be valid.");
 
     if (killer.getPower() == null)
-      throw new IllegalArgumentException("Killer must have an associated power.");
+      throw new BusinessException("Killer must have an associated power.");
 
     if (!isCreate && killer.getPower().getId() <= 0)
-      throw new IllegalArgumentException("Killer must have an associated power.");
+      throw new BusinessException("Killer must have an associated power.");
 
     for (Killer existing : killerDao.getAll()) {
       if (!isCreate && existing.getId() == killer.getId())
         continue;
       if (existing.getName().equalsIgnoreCase(killer.getName().trim()))
-        throw new IllegalArgumentException("A killer with this name already exists.");
+        throw new BusinessException("A killer with this name already exists.");
     }
   }
 }

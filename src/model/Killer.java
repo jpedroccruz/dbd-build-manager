@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import model.enums.Difficulty;
+import util.exceptions.BusinessException;
 import model.base.Character;
 
 public class Killer extends Character {
@@ -30,14 +31,14 @@ public class Killer extends Character {
   public Difficulty getDifficulty() {	return difficulty; }
 
   public void setDifficulty(Difficulty difficulty) {
-    if (difficulty == null) throw new IllegalArgumentException("Difficulty needs to be valid.");
+    if (difficulty == null) throw new BusinessException("Difficulty needs to be valid.");
     this.difficulty = difficulty;
   }
 
   public float getSpeed() {	return speed; }
 
   public void setSpeed(float speed) {
-    if (speed <= 0) throw new IllegalArgumentException("Speed needs to be valid.");
+    if (speed <= 0) throw new BusinessException("Speed needs to be valid.");
     this.speed = speed;
   }
 
@@ -45,14 +46,14 @@ public class Killer extends Character {
 
   public void addPerk(KillerPerk newPerk) {
     if (newPerk == null)
-      throw new IllegalArgumentException("Perks need to be valid.");
+      throw new BusinessException("Perks need to be valid.");
 
     if (perks.size() >= MAX_PERKS)
       throw new IllegalStateException("You can register until 3 perks for this killer.");
 
     for (KillerPerk perk : perks) {
       if (perk.getName().equalsIgnoreCase(newPerk.getName()))
-        throw new IllegalArgumentException("You can't register the same perk for this Killer.");
+        throw new BusinessException("You can't register the same perk for this Killer.");
     }
 
     perks.add(newPerk);
@@ -69,7 +70,7 @@ public class Killer extends Character {
   public Power getPower() {	return power; }
 
   public void setPower(Power power) {
-    if (power == null) throw new IllegalArgumentException("Power needs to be valid.");
+    if (power == null) throw new BusinessException("Power needs to be valid.");
     this.power = power;
   }
 }

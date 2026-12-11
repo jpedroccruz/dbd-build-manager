@@ -14,6 +14,7 @@ import javax.swing.JPanel;
 import model.Killer;
 import model.KillerPerk;
 import service.KillerService;
+import util.exceptions.BusinessException;
 
 public class KillerDetailView extends JFrame {
   private final KillerService killerService;
@@ -154,7 +155,7 @@ public class KillerDetailView extends JFrame {
             "Error",
             JOptionPane.ERROR_MESSAGE);
       }
-    } catch (IllegalArgumentException ex) {
+    } catch (BusinessException ex) {
       JOptionPane.showMessageDialog(
           this,
           ex.getMessage(),

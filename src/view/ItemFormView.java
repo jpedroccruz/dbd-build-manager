@@ -18,6 +18,7 @@ import javax.swing.JTextField;
 import model.Item;
 import model.enums.Rarity;
 import service.ItemService;
+import util.exceptions.BusinessException;
 
 public class ItemFormView extends JFrame {
   private final ItemService itemService;
@@ -118,7 +119,7 @@ public class ItemFormView extends JFrame {
 
     } catch (NumberFormatException ex) {
       showError("Charges must be a valid number.");
-    } catch (IllegalArgumentException ex) {
+    } catch (BusinessException ex) {
       showError(ex.getMessage());
     }
   }

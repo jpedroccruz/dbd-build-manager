@@ -2,6 +2,7 @@
 package model;
 
 import model.base.Perk;
+import util.exceptions.BusinessException;
 
 public class KillerPerk extends Perk {
   private Integer killerId;
@@ -23,7 +24,7 @@ public class KillerPerk extends Perk {
   public void setKillerId(Integer killerId) {
     // null = perk sem killer vinculado (opcao "Nenhum")
     if (killerId != null && killerId <= 0)
-      throw new IllegalArgumentException("Killer ID needs to be valid.");
+      throw new BusinessException("Killer ID needs to be valid.");
 
     this.killerId = killerId;
   }

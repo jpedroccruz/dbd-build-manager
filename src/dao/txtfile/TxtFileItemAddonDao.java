@@ -13,9 +13,10 @@ import dao.DaoFactory;
 import dao.ItemAddonDao;
 import model.ItemAddon;
 import model.enums.Rarity;
-import util.ErrorHandler;
+import util.DbWrapper;
 import util.TxtDataBasePath;
 import util.TxtFileUtil;
+import util.exceptions.BusinessException;
 
 public class TxtFileItemAddonDao extends TxtFileGenericDao implements ItemAddonDao {
   public TxtFileItemAddonDao(String FILE_PATH) {
@@ -23,7 +24,7 @@ public class TxtFileItemAddonDao extends TxtFileGenericDao implements ItemAddonD
   }
 
   private void saveOnFile(ArrayList<ItemAddon> addons) {
-    ErrorHandler.handle(() -> {
+    DbWrapper.handle(() -> {
       try (PrintWriter pw = new PrintWriter(
         Files.newBufferedWriter(
           Paths.get(TxtDataBasePath.ITEM_ADDON),
@@ -118,7 +119,7 @@ public class TxtFileItemAddonDao extends TxtFileGenericDao implements ItemAddonD
   @Override
   public boolean create(ItemAddon addon) {
     if (addon == null) {
-      throw new IllegalArgumentException("Addon needs to be valid.");
+      throw new BusinessException("Addon needs to be valid.");
     }
 
     ArrayList<ItemAddon> addons = getAll();
@@ -133,7 +134,7 @@ public class TxtFileItemAddonDao extends TxtFileGenericDao implements ItemAddonD
   @Override
   public boolean update(ItemAddon updatedAddon) {
     if (updatedAddon == null) {
-      throw new IllegalArgumentException("Addon needs to be valid.");
+      throw new BusinessException("Addon needs to be valid.");
     }
 
     ArrayList<ItemAddon> addons = getAll();

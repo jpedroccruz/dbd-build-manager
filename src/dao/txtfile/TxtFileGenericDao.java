@@ -6,7 +6,7 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.List;
 
-import util.ErrorHandler;
+import util.DbWrapper;
 
 public abstract class TxtFileGenericDao {
   public final String FILE_PATH;
@@ -16,7 +16,7 @@ public abstract class TxtFileGenericDao {
   }
 
   public List<String> readFile() {
-    return ErrorHandler.handle(() ->
+    return DbWrapper.handle(() ->
       Files.readAllLines(
         Paths.get(FILE_PATH),
         StandardCharsets.UTF_8

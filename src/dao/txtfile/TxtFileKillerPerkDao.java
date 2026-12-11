@@ -11,7 +11,7 @@ import java.util.List;
 
 import dao.KillerPerkDao;
 import model.KillerPerk;
-import util.ErrorHandler;
+import util.DbWrapper;
 import util.TxtDataBasePath;
 import util.TxtFileUtil;
 
@@ -33,7 +33,7 @@ public class TxtFileKillerPerkDao extends TxtFileGenericDao implements KillerPer
   }
 
   private boolean saveOnFile(ArrayList<KillerPerk> list) {
-    return ErrorHandler.handle(() -> {
+    return DbWrapper.handle(() -> {
       try (PrintWriter pw = new PrintWriter(
         Files.newBufferedWriter(
           Paths.get(TxtDataBasePath.KILLER_PERK),

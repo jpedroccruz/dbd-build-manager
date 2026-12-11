@@ -9,8 +9,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import dao.KillerBuildAddonDao;
-import util.ErrorHandler;
+import util.DbWrapper;
 import util.TxtDataBasePath;
+import util.exceptions.BusinessException;
 
 public class TxtFileKillerBuildAddonDao extends TxtFileGenericDao implements KillerBuildAddonDao {
   public TxtFileKillerBuildAddonDao(String FILE_PATH) {
@@ -18,7 +19,7 @@ public class TxtFileKillerBuildAddonDao extends TxtFileGenericDao implements Kil
   }
 
   private boolean saveOnFile(ArrayList<String[]> relations) {
-    return ErrorHandler.handle(() -> {
+    return DbWrapper.handle(() -> {
       try (PrintWriter pw = new PrintWriter(
         Files.newBufferedWriter(
           Paths.get(TxtDataBasePath.KILLER_BUILD_ADDON),
@@ -89,7 +90,7 @@ public class TxtFileKillerBuildAddonDao extends TxtFileGenericDao implements Kil
   @Override
   public boolean create(int buildId, int addonId) {
     if (buildId <= 0 || addonId <= 0)
-      throw new IllegalArgumentException("IDs need to be valid.");
+      throw new BusinessException("IDs need to be valid.");
 
     ArrayList<String[]> relations = getAllRelations();
 

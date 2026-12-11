@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import model.base.Character;
+import util.exceptions.BusinessException;
 
 public class Survivor extends Character {
   private final int MAX_PERKS = 3;
@@ -24,14 +25,14 @@ public class Survivor extends Character {
 
   public void addPerk(SurvivorPerk newPerk) {
     if (newPerk == null)
-      throw new IllegalArgumentException("Perks need to be valid.");
+      throw new BusinessException("Perks need to be valid.");
 
     if (perks.size() >= MAX_PERKS)
       throw new IllegalStateException("You can register until 3 perks for this Survivor.");
 
     for (SurvivorPerk perk : perks) {
       if (perk.getName().equalsIgnoreCase(newPerk.getName()))
-        throw new IllegalArgumentException("You can't register the same perk for this Survivor.");
+        throw new BusinessException("You can't register the same perk for this Survivor.");
     }
 
     perks.add(newPerk);
@@ -39,7 +40,7 @@ public class Survivor extends Character {
 
   public void removePerk(SurvivorPerk perk) {
     if (perk == null)
-      throw new IllegalArgumentException("Perk needs to be valid.");
+      throw new BusinessException("Perk needs to be valid.");
 
     if (!perks.remove(perk))
       throw new IllegalStateException("This perk is not registered for this Survivor.");

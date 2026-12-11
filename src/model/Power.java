@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import util.exceptions.BusinessException;
+
 public class Power {
   private int id;
   private String name;
@@ -30,9 +32,9 @@ public class Power {
 
   public void setId(int id) {
     if (this.id != 0)
-      throw new IllegalArgumentException("Id has already been set.");
+      throw new BusinessException("Id has already been set.");
     if (id <= 0)
-      throw new IllegalArgumentException("Id needs to be higher than 0.");
+      throw new BusinessException("Id needs to be higher than 0.");
 
     this.id = id;
   }
@@ -41,7 +43,7 @@ public class Power {
 
   public void setName(String name) {
     if (name == null || name.isBlank())
-      throw new IllegalArgumentException("Name needs to be valid.");
+      throw new BusinessException("Name needs to be valid.");
 
     this.name = name.trim();
   }
@@ -50,7 +52,7 @@ public class Power {
 
   public void setDescription(String description) {
     if (description == null || description.isBlank())
-      throw new IllegalArgumentException("Description needs to be valid.");
+      throw new BusinessException("Description needs to be valid.");
 
     this.description = description.trim();
   }
@@ -59,7 +61,7 @@ public class Power {
 
   public void setCooldown(Float cooldown) {
     if (cooldown != null && cooldown <= 0)
-      throw new IllegalArgumentException("Cooldown needs to be higher than 0.");
+      throw new BusinessException("Cooldown needs to be higher than 0.");
 
     this.cooldown = cooldown;
   }
@@ -68,7 +70,7 @@ public class Power {
 
   public void setKillerId(int killerId) {
     if (killerId <= 0)
-      throw new IllegalArgumentException("Killer ID needs to be valid.");
+      throw new BusinessException("Killer ID needs to be valid.");
 
     this.killerId = killerId;
   }
@@ -79,11 +81,11 @@ public class Power {
 
   public void addAddon(PowerAddon newAddon) {
     if (newAddon == null)
-      throw new IllegalArgumentException("Addon needs to be valid.");
+      throw new BusinessException("Addon needs to be valid.");
 
     for (PowerAddon addon : addons) {
       if (newAddon.getName().equalsIgnoreCase(addon.getName()) && newAddon.getRarity().equals(addon.getRarity()))
-        throw new IllegalArgumentException("Repeated addon not allowed.");
+        throw new BusinessException("Repeated addon not allowed.");
     }
 
     addons.add(newAddon);
@@ -91,7 +93,7 @@ public class Power {
 
   public void removeAddon(PowerAddon addon) {
     if (addon == null)
-      throw new IllegalArgumentException("Addon needs to be valid.");
+      throw new BusinessException("Addon needs to be valid.");
 
     if (!addons.remove(addon))
       throw new IllegalStateException("This addon is not registered for this power.");

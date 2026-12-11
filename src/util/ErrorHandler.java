@@ -1,12 +1,18 @@
 package util;
 
+import util.exceptions.BusinessException;
+import util.exceptions.PersistenceException;
+
 public class ErrorHandler {
-  public static <T> T handle(ThrowingSupplier<T> action) {
-    try {
-      return action.get();
-    } catch (Exception ex) {
-      System.err.println("Error: " + ex.getMessage());
-      throw new RuntimeException("Operation failed.", ex);
+  public static String handle(Exception exception) {
+    if (exception instanceof BusinessException) {
+      return exception.getMessage();
     }
+
+    if (exception instanceof PersistenceException) {
+      return "An error occurred while accessing the data.";
+    }
+
+    return "An unexpected error occurred.";
   }
 }

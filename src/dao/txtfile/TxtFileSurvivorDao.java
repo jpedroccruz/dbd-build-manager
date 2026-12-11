@@ -13,7 +13,7 @@ import dao.DaoFactory;
 import dao.SurvivorDao;
 import model.Survivor;
 import model.SurvivorPerk;
-import util.ErrorHandler;
+import util.DbWrapper;
 import util.TxtDataBasePath;
 import util.TxtFileUtil;
 
@@ -35,7 +35,7 @@ public class TxtFileSurvivorDao extends TxtFileGenericDao implements SurvivorDao
   }
 
   private boolean saveOnFile(ArrayList<Survivor> list) {
-    return ErrorHandler.handle(() -> {
+    return DbWrapper.handle(() -> {
       try (PrintWriter pw = new PrintWriter(
         Files.newBufferedWriter(
           Paths.get(TxtDataBasePath.SURVIVOR),

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 
 import dao.ItemDao;
 import model.Item;
+import util.exceptions.BusinessException;
 
 public class ItemService {
   private final ItemDao dao;
@@ -18,7 +19,7 @@ public class ItemService {
 
   public Item findById(int id) {
     if (id <= 0)
-      throw new IllegalArgumentException("ID needs to be valid.");
+      throw new BusinessException("ID needs to be valid.");
     return dao.findById(id);
   }
 
@@ -29,29 +30,29 @@ public class ItemService {
 
   public boolean update(Item item) {
     if (item == null)
-      throw new IllegalArgumentException("Item needs to be valid.");
+      throw new BusinessException("Item needs to be valid.");
     if (item.getId() <= 0)
-      throw new IllegalArgumentException("ID needs to be valid.");
+      throw new BusinessException("ID needs to be valid.");
     validateItem(item, false);
     return dao.update(item);
   }
 
   public boolean delete(int id) {
     if (id <= 0)
-      throw new IllegalArgumentException("ID needs to be valid.");
+      throw new BusinessException("ID needs to be valid.");
     return dao.delete(id);
   }
 
   private void validateItem(Item item, boolean isCreate) {
     if (item == null)
-      throw new IllegalArgumentException("Item needs to be valid.");
+      throw new BusinessException("Item needs to be valid.");
 
     // Nome único (no update, ignora o próprio item)
     for (Item existing : dao.getAll()) {
       if (!isCreate && existing.getId() == item.getId())
         continue;
       if (existing.getName().equalsIgnoreCase(item.getName().trim()))
-        throw new IllegalArgumentException("An item with this name already exists.");
+        throw new BusinessException("An item with this name already exists.");
     }
   }
 }

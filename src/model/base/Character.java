@@ -1,5 +1,7 @@
 package model.base;
 
+import util.exceptions.BusinessException;
+
 public abstract class Character {
   private int id;
   private String name;
@@ -25,9 +27,9 @@ public abstract class Character {
 
   public void setId(int id) {
     if (this.id != 0)
-      throw new IllegalArgumentException("Id has already been set.");
+      throw new BusinessException("Id has already been set.");
     if (id <= 0)
-      throw new IllegalArgumentException("Id needs to be higher than 0.");
+      throw new BusinessException("Id needs to be higher than 0.");
 
     this.id = id;
   }
@@ -36,7 +38,7 @@ public abstract class Character {
 
   public void setName(String name) {
     if (name == null || name.isBlank())
-      throw new IllegalArgumentException("Name needs to be valid.");
+      throw new BusinessException("Name needs to be valid.");
 
     this.name = name.trim();
   }
@@ -45,7 +47,7 @@ public abstract class Character {
 
   public void setDescription(String description) {
     if (description == null || description.isBlank())
-      throw new IllegalArgumentException("Description needs to be valid.");
+      throw new BusinessException("Description needs to be valid.");
 
     this.description = description.trim();
   }
@@ -54,7 +56,7 @@ public abstract class Character {
 
   public void setLore(String lore) {
     if (lore == null || lore.isBlank())
-      throw new IllegalArgumentException("Lore needs to be valid.");
+      throw new BusinessException("Lore needs to be valid.");
 
     this.lore = lore.trim();
   }
@@ -63,7 +65,7 @@ public abstract class Character {
 
   public void setChapter(String chapter) {
     if (chapter == null || chapter.isBlank())
-      throw new IllegalArgumentException("Chapter needs to be valid.");
+      throw new BusinessException("Chapter needs to be valid.");
 
     this.chapter = chapter.trim();
   }

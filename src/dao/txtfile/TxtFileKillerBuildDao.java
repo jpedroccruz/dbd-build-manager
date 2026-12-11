@@ -17,9 +17,10 @@ import dao.PowerAddonDao;
 import model.KillerBuild;
 import model.KillerPerk;
 import model.PowerAddon;
-import util.ErrorHandler;
+import util.DbWrapper;
 import util.TxtDataBasePath;
 import util.TxtFileUtil;
+import util.exceptions.BusinessException;
 
 public class TxtFileKillerBuildDao extends TxtFileGenericDao implements KillerBuildDao {
   public TxtFileKillerBuildDao(String FILE_PATH) {
@@ -38,7 +39,7 @@ public class TxtFileKillerBuildDao extends TxtFileGenericDao implements KillerBu
   }
 
   private boolean saveOnFile(ArrayList<KillerBuild> builds) {
-    return ErrorHandler.handle(() -> {
+    return DbWrapper.handle(() -> {
       try (PrintWriter pw = new PrintWriter(
         Files.newBufferedWriter(
           Paths.get(TxtDataBasePath.KILLER_BUILD),
@@ -175,7 +176,7 @@ public class TxtFileKillerBuildDao extends TxtFileGenericDao implements KillerBu
   @Override
   public boolean create(KillerBuild build) {
     if (build == null)
-      throw new IllegalArgumentException("Build needs to be valid.");
+      throw new BusinessException("Build needs to be valid.");
 
     ArrayList<KillerBuild> builds = getAll();
 
@@ -198,7 +199,7 @@ public class TxtFileKillerBuildDao extends TxtFileGenericDao implements KillerBu
   @Override
   public boolean update(KillerBuild newBuild) {
     if (newBuild == null)
-      throw new IllegalArgumentException("Build needs to be valid.");
+      throw new BusinessException("Build needs to be valid.");
 
     ArrayList<KillerBuild> builds = getAll();
 

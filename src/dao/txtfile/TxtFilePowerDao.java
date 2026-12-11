@@ -13,7 +13,7 @@ import dao.DaoFactory;
 import dao.PowerDao;
 import model.Power;
 import model.PowerAddon;
-import util.ErrorHandler;
+import util.DbWrapper;
 import util.TxtDataBasePath;
 import util.TxtFileUtil;
 
@@ -35,7 +35,7 @@ public class TxtFilePowerDao extends TxtFileGenericDao implements PowerDao {
   }
 
   private boolean saveOnFile(ArrayList<Power> list) {
-    return ErrorHandler.handle(() -> {
+    return DbWrapper.handle(() -> {
       try (PrintWriter pw = new PrintWriter(
         Files.newBufferedWriter(
           Paths.get(TxtDataBasePath.POWER),

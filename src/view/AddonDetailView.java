@@ -20,6 +20,7 @@ import service.ItemAddonService;
 import service.ItemService;
 import service.PowerAddonService;
 import service.PowerService;
+import util.exceptions.BusinessException;
 
 public class AddonDetailView extends JFrame {
   private final PowerAddonService powerAddonService;
@@ -182,7 +183,7 @@ public class AddonDetailView extends JFrame {
             "Error",
             JOptionPane.ERROR_MESSAGE);
       }
-    } catch (IllegalArgumentException ex) {
+    } catch (BusinessException ex) {
       JOptionPane.showMessageDialog(
           this,
           ex.getMessage(),

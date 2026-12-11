@@ -14,17 +14,18 @@ import dao.ItemDao;
 import model.Item;
 import model.ItemAddon;
 import model.enums.Rarity;
-import util.ErrorHandler;
+import util.DbWrapper;
 import util.TxtDataBasePath;
 import util.TxtFileUtil;
+import util.exceptions.BusinessException;
 
 public class TxtFileItemDao extends TxtFileGenericDao implements ItemDao {
   public TxtFileItemDao(String FILE_PATH) {
     super(FILE_PATH);
   }
 
-  private void saveOnFile(ArrayList<Item> items) {
-    ErrorHandler.handle(() -> {
+  private boolean saveOnFile(ArrayList<Item> items) {
+    return DbWrapper.handle(() -> {
       try (PrintWriter pw = new PrintWriter(
         Files.newBufferedWriter(
           Paths.get(TxtDataBasePath.ITEM),
@@ -46,9 +47,9 @@ public class TxtFileItemDao extends TxtFileGenericDao implements ItemDao {
         if (pw.checkError()) {
           throw new IOException("Error while saving items.");
         }
-      }
 
-      return null;
+        return true;
+      }
     });
   }
 
@@ -121,7 +122,7 @@ public class TxtFileItemDao extends TxtFileGenericDao implements ItemDao {
   @Override
   public boolean create(Item item) {
     if (item == null) {
-      throw new IllegalArgumentException("Item needs to be valid.");
+      throw new BusinessException("Item needs to be valid.");
     }
 
     ArrayList<Item> items = getAll();
@@ -147,7 +148,7 @@ public class TxtFileItemDao extends TxtFileGenericDao implements ItemDao {
   @Override
   public boolean update(Item updatedItem) {
     if (updatedItem == null) {
-      throw new IllegalArgumentException("Item needs to be valid.");
+      throw new BusinessException("Item needs to be valid.");
     }
 
     ArrayList<Item> items = getAll();

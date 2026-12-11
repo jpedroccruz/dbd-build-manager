@@ -14,6 +14,7 @@ import javax.swing.JPanel;
 import model.Item;
 import model.ItemAddon;
 import service.ItemService;
+import util.exceptions.BusinessException;
 
 public class ItemDetailView extends JFrame {
   private final ItemService itemService;
@@ -126,7 +127,7 @@ public class ItemDetailView extends JFrame {
             "Error",
             JOptionPane.ERROR_MESSAGE);
       }
-    } catch (IllegalArgumentException ex) {
+    } catch (BusinessException ex) {
       JOptionPane.showMessageDialog(
           this,
           ex.getMessage(),

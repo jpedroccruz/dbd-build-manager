@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import model.enums.Rarity;
+import util.exceptions.BusinessException;
 
 public class Item {
   private int id;
@@ -30,9 +31,9 @@ public class Item {
 
   public void setId(int id) {
     if (this.id != 0)
-      throw new IllegalArgumentException("Id has already been set.");
+      throw new BusinessException("Id has already been set.");
     if (id <= 0)
-      throw new IllegalArgumentException("Id needs to be higher than 0.");
+      throw new BusinessException("Id needs to be higher than 0.");
 
     this.id = id;
   }
@@ -41,7 +42,7 @@ public class Item {
 
   public void setName(String name) {
     if (name == null || name.isBlank())
-      throw new IllegalArgumentException("Name needs to be valid.");
+      throw new BusinessException("Name needs to be valid.");
 
     this.name = name.trim();
   }
@@ -50,7 +51,7 @@ public class Item {
 
   public void setDescription(String description) {
     if (description == null || description.isBlank())
-      throw new IllegalArgumentException("Description needs to be valid.");
+      throw new BusinessException("Description needs to be valid.");
 
     this.description = description.trim();
   }
@@ -59,7 +60,7 @@ public class Item {
 
   public void setCharges(int charges) {
     if (charges < 0)
-      throw new IllegalArgumentException("Charge needs to be valid.");
+      throw new BusinessException("Charge needs to be valid.");
 
     this.charges = charges;
   }
@@ -68,7 +69,7 @@ public class Item {
 
   public void setRarity(Rarity rarity) {
     if (rarity == null)
-      throw new IllegalArgumentException("Rarity needs to be valid.");
+      throw new BusinessException("Rarity needs to be valid.");
 
     this.rarity = rarity;
   }
@@ -77,11 +78,11 @@ public class Item {
 
   public void addAddon(ItemAddon newAddon) {
     if (newAddon == null)
-      throw new IllegalArgumentException("Addons need to be valid.");
+      throw new BusinessException("Addons need to be valid.");
 
     for (ItemAddon addon: addons) {
       if (addon.getName().equalsIgnoreCase(newAddon.getName()))
-        throw new IllegalArgumentException("You can't register the same addon for this Item.");
+        throw new BusinessException("You can't register the same addon for this Item.");
     }
 
     addons.add(newAddon);

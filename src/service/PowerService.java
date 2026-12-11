@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import dao.PowerDao;
 import dao.txtfile.TxtFilePowerDao;
 import model.Power;
+import util.exceptions.BusinessException;
 
 public class PowerService {
   private final PowerDao dao;
@@ -21,13 +22,13 @@ public class PowerService {
 
   public Power findById(int id) {
     if (id <= 0)
-      throw new IllegalArgumentException("ID needs to be valid.");
+      throw new BusinessException("ID needs to be valid.");
     return dao.findById(id);
   }
 
   public Power findByKillerId(int killerId) {
     if (killerId <= 0)
-      throw new IllegalArgumentException("Killer ID needs to be valid.");
+      throw new BusinessException("Killer ID needs to be valid.");
     return dao.getByKillerId(killerId);
   }
 
@@ -38,29 +39,29 @@ public class PowerService {
 
   public boolean update(Power power) {
     if (power == null)
-      throw new IllegalArgumentException("Power needs to be valid.");
+      throw new BusinessException("Power needs to be valid.");
     if (power.getId() <= 0)
-      throw new IllegalArgumentException("ID needs to be valid.");
+      throw new BusinessException("ID needs to be valid.");
     validatePower(power, false);
     return dao.update(power);
   }
 
   public boolean delete(int id) {
     if (id <= 0)
-      throw new IllegalArgumentException("ID needs to be valid.");
+      throw new BusinessException("ID needs to be valid.");
     return dao.delete(id);
   }
 
   private void validatePower(Power power, boolean isCreate) {
     if (power == null)
-      throw new IllegalArgumentException("Power needs to be valid.");
+      throw new BusinessException("Power needs to be valid.");
 
     // Nome único (no update, ignora o próprio power)
     for (Power existing : listAll()) {
       if (!isCreate && existing.getId() == power.getId())
         continue;
       if (existing.getName().equalsIgnoreCase(power.getName().trim()))
-        throw new IllegalArgumentException("A power with this name already exists.");
+        throw new BusinessException("A power with this name already exists.");
     }
   }
 }

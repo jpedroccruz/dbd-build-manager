@@ -10,8 +10,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import dao.ItemItemAddonDao;
-import util.ErrorHandler;
+import util.DbWrapper;
 import util.TxtDataBasePath;
+import util.exceptions.BusinessException;
 
 public class TxtFileItemItemAddonDao extends TxtFileGenericDao implements ItemItemAddonDao {
   public TxtFileItemItemAddonDao(String FILE_PATH) {
@@ -19,7 +20,7 @@ public class TxtFileItemItemAddonDao extends TxtFileGenericDao implements ItemIt
   }
 
   private void saveOnFile(ArrayList<String[]> relations) {
-    ErrorHandler.handle(() -> {
+    DbWrapper.handle(() -> {
       try (PrintWriter pw = new PrintWriter(
         Files.newBufferedWriter(
           Paths.get(TxtDataBasePath.ITEM_ITEM_ADDON),
@@ -91,7 +92,7 @@ public class TxtFileItemItemAddonDao extends TxtFileGenericDao implements ItemIt
   @Override
   public boolean create(int itemId, int addonId) {
     if (itemId <= 0 || addonId <= 0) {
-      throw new IllegalArgumentException("IDs need to be valid.");
+      throw new BusinessException("IDs need to be valid.");
     }
 
     ArrayList<String[]> relations = getAllRelations();

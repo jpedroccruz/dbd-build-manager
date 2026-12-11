@@ -18,9 +18,10 @@ import dao.ItemAddonDao;
 import model.SurvivorBuild;
 import model.SurvivorPerk;
 import model.ItemAddon;
-import util.ErrorHandler;
+import util.DbWrapper;
 import util.TxtDataBasePath;
 import util.TxtFileUtil;
+import util.exceptions.BusinessException;
 
 public class TxtFileSurvivorBuildDao extends TxtFileGenericDao implements SurvivorBuildDao {
   public TxtFileSurvivorBuildDao(String FILE_PATH) {
@@ -39,7 +40,7 @@ public class TxtFileSurvivorBuildDao extends TxtFileGenericDao implements Surviv
   }
 
   private boolean saveOnFile(ArrayList<SurvivorBuild> builds) {
-    return ErrorHandler.handle(() -> {
+    return DbWrapper.handle(() -> {
       try (PrintWriter pw = new PrintWriter(
         Files.newBufferedWriter(
           Paths.get(TxtDataBasePath.SURVIVOR_BUILD),
@@ -180,7 +181,7 @@ public class TxtFileSurvivorBuildDao extends TxtFileGenericDao implements Surviv
   @Override
   public boolean create(SurvivorBuild build) {
     if (build == null)
-      throw new IllegalArgumentException("Build needs to be valid.");
+      throw new BusinessException("Build needs to be valid.");
 
     ArrayList<SurvivorBuild> builds = getAll();
 
@@ -203,7 +204,7 @@ public class TxtFileSurvivorBuildDao extends TxtFileGenericDao implements Surviv
   @Override
   public boolean update(SurvivorBuild newBuild) {
     if (newBuild == null)
-      throw new IllegalArgumentException("Build needs to be valid.");
+      throw new BusinessException("Build needs to be valid.");
 
     ArrayList<SurvivorBuild> builds = getAll();
 

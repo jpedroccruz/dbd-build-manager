@@ -15,7 +15,7 @@ import model.Killer;
 import model.KillerPerk;
 import model.Power;
 import model.enums.Difficulty;
-import util.ErrorHandler;
+import util.DbWrapper;
 import util.TxtDataBasePath;
 import util.TxtFileUtil;
 
@@ -37,7 +37,7 @@ public class TxtFileKillerDao extends TxtFileGenericDao implements KillerDao {
   }
 
   private boolean saveOnFile(ArrayList<Killer> lista) {
-    return ErrorHandler.handle(() -> {
+    return DbWrapper.handle(() -> {
       try (PrintWriter pw = new PrintWriter(
         Files.newBufferedWriter(
           Paths.get(TxtDataBasePath.KILLER),

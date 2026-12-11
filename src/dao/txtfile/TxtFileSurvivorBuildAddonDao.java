@@ -10,8 +10,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import dao.SurvivorBuildAddonDao;
-import util.ErrorHandler;
+import util.DbWrapper;
 import util.TxtDataBasePath;
+import util.exceptions.BusinessException;
 
 public class TxtFileSurvivorBuildAddonDao extends TxtFileGenericDao implements SurvivorBuildAddonDao {
   public TxtFileSurvivorBuildAddonDao(String FILE_PATH) {
@@ -19,7 +20,7 @@ public class TxtFileSurvivorBuildAddonDao extends TxtFileGenericDao implements S
   }
 
   private boolean saveOnFile(ArrayList<String[]> relations) {
-    return ErrorHandler.handle(() -> {
+    return DbWrapper.handle(() -> {
       try (PrintWriter pw = new PrintWriter(
         Files.newBufferedWriter(
           Paths.get(TxtDataBasePath.SURVIVOR_BUILD_ADDON),
@@ -87,7 +88,7 @@ public class TxtFileSurvivorBuildAddonDao extends TxtFileGenericDao implements S
   @Override
   public boolean create(int buildId, int addonId) {
     if (buildId <= 0 || addonId <= 0)
-      throw new IllegalArgumentException("IDs need to be valid.");
+      throw new BusinessException("IDs need to be valid.");
 
     ArrayList<String[]> relations = getAllRelations();
 

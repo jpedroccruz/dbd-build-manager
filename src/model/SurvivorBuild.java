@@ -7,6 +7,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import model.base.Build;
+import util.exceptions.BusinessException;
 
 public class SurvivorBuild extends Build {
   private final int MAX_ADDONS = 2;
@@ -51,7 +52,7 @@ public class SurvivorBuild extends Build {
 
   public void setSurvivorId(int survivorId) {
     if (survivorId <= 0)
-      throw new IllegalArgumentException("Survivor ID needs to be valid.");
+      throw new BusinessException("Survivor ID needs to be valid.");
 
     this.survivorId = survivorId;
   }
@@ -62,7 +63,7 @@ public class SurvivorBuild extends Build {
 
   public void setItemId(int itemId) {
     if (itemId <= 0)
-      throw new IllegalArgumentException("Item ID needs to be valid.");
+      throw new BusinessException("Item ID needs to be valid.");
 
     this.itemId = itemId;
   }
@@ -73,19 +74,19 @@ public class SurvivorBuild extends Build {
 
   public void setPerks(List<SurvivorPerk> perks) {
     if (perks == null)
-      throw new IllegalArgumentException("Perks need to be valid.");
+      throw new BusinessException("Perks need to be valid.");
 
     if (perks.size() > MAX_PERKS)
-      throw new IllegalArgumentException("You can register until 4 perks for this build.");
+      throw new BusinessException("You can register until 4 perks for this build.");
 
     Set<Integer> ids = new HashSet<>();
 
     for (SurvivorPerk perk : perks) {
       if (perk == null || perk.getId() <= 0)
-        throw new IllegalArgumentException("All perks need valid IDs.");
+        throw new BusinessException("All perks need valid IDs.");
 
       if (!ids.add(perk.getId()))
-        throw new IllegalArgumentException("Repeated perk not allowed.");
+        throw new BusinessException("Repeated perk not allowed.");
     }
 
     this.perks = new ArrayList<>(perks);
@@ -97,19 +98,19 @@ public class SurvivorBuild extends Build {
 
   public void setAddons(List<ItemAddon> addons) {
     if (addons == null)
-      throw new IllegalArgumentException("Addons need to be valid.");
+      throw new BusinessException("Addons need to be valid.");
 
     if (addons.size() > MAX_ADDONS)
-      throw new IllegalArgumentException("You can register until 2 addons for this build.");
+      throw new BusinessException("You can register until 2 addons for this build.");
 
     Set<Integer> ids = new HashSet<>();
 
     for (ItemAddon addon : addons) {
       if (addon == null || addon.getId() <= 0)
-        throw new IllegalArgumentException("All addons need valid IDs.");
+        throw new BusinessException("All addons need valid IDs.");
 
       if (!ids.add(addon.getId()))
-        throw new IllegalArgumentException("Repeated addon not allowed.");
+        throw new BusinessException("Repeated addon not allowed.");
     }
 
     this.addons = new ArrayList<>(addons);

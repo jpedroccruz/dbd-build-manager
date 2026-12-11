@@ -10,8 +10,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import dao.SurvivorBuildPerkDao;
-import util.ErrorHandler;
+import util.DbWrapper;
 import util.TxtDataBasePath;
+import util.exceptions.BusinessException;
 
 public class TxtFileSurvivorBuildPerkDao extends TxtFileGenericDao implements SurvivorBuildPerkDao {
   public TxtFileSurvivorBuildPerkDao(String FILE_PATH) {
@@ -19,7 +20,7 @@ public class TxtFileSurvivorBuildPerkDao extends TxtFileGenericDao implements Su
   }
 
   private boolean saveOnFile(ArrayList<String[]> relations) {
-    return ErrorHandler.handle(() -> {
+    return DbWrapper.handle(() -> {
       try (PrintWriter pw = new PrintWriter(
         Files.newBufferedWriter(
           Paths.get(TxtDataBasePath.SURVIVOR_BUILD_PERK),
@@ -89,7 +90,7 @@ public class TxtFileSurvivorBuildPerkDao extends TxtFileGenericDao implements Su
     ArrayList<String[]> relations = getAllRelations();
 
     if (buildId <= 0 || perkId <= 0)
-      throw new IllegalArgumentException("IDs need to be valid.");
+      throw new BusinessException("IDs need to be valid.");
 
     for (String[] relation : relations) {
       if (

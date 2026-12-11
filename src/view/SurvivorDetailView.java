@@ -14,6 +14,7 @@ import javax.swing.JPanel;
 import model.Survivor;
 import model.SurvivorPerk;
 import service.SurvivorService;
+import util.exceptions.BusinessException;
 
 public class SurvivorDetailView extends JFrame {
   private final SurvivorService survivorService;
@@ -129,7 +130,7 @@ public class SurvivorDetailView extends JFrame {
             "Error",
             JOptionPane.ERROR_MESSAGE);
       }
-    } catch (IllegalArgumentException ex) {
+    } catch (BusinessException ex) {
       JOptionPane.showMessageDialog(
           this,
           ex.getMessage(),

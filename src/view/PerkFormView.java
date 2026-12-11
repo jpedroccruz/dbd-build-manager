@@ -23,6 +23,7 @@ import service.KillerPerkService;
 import service.KillerService;
 import service.SurvivorPerkService;
 import service.SurvivorService;
+import util.exceptions.BusinessException;
 
 public class PerkFormView extends JFrame {
   private final KillerPerkService killerPerkService;
@@ -146,7 +147,7 @@ public class PerkFormView extends JFrame {
 
       OwnerItem owner = cmbOwner.getItemAt(cmbOwner.getSelectedIndex());
       if (owner == null)
-        throw new IllegalArgumentException(killerMode ? "Select a killer." : "Select a survivor.");
+        throw new BusinessException(killerMode ? "Select a killer." : "Select a survivor.");
 
       boolean saved;
       if (killerMode) {
@@ -177,7 +178,7 @@ public class PerkFormView extends JFrame {
       }
       dispose();
 
-    } catch (IllegalArgumentException ex) {
+    } catch (BusinessException ex) {
       showError(ex.getMessage());
     }
   }
