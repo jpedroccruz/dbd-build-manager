@@ -21,37 +21,37 @@ import service.ItemService;
 
 public class ItemFormView extends JFrame {
   private final ItemService itemService;
-  private final Item editingItem; // null = criação
+  private final Item editingItem;
   private final Runnable onSuccess;
 
   private final JTextField txtName = new JTextField();
   private final JTextArea txtDescription = new JTextArea(3, 20);
-  private final JComboBox<Rarity> cmbRarity = new JComboBox<>(Rarity.values());
   private final JTextField txtCharges = new JTextField();
+  private final JComboBox<Rarity> cmbRarity = new JComboBox<>(Rarity.values());
 
   public ItemFormView(ItemService itemService, Item item, Runnable onSuccess) {
-    super(item == null ? "Novo Item" : "Editar Item");
+    super(item == null ? "New Item" : "Edit Item");
 
     this.itemService = itemService;
     this.editingItem = item;
     this.onSuccess = onSuccess;
 
     JPanel formPanel = new JPanel(new GridLayout(0, 2, 10, 5));
-    formPanel.add(new JLabel("Nome:"));
+    formPanel.add(new JLabel("Name:"));
     formPanel.add(txtName);
-    formPanel.add(new JLabel("Descrição:"));
+    formPanel.add(new JLabel("Description:"));
     formPanel.add(new JScrollPane(txtDescription));
-    formPanel.add(new JLabel("Raridade:"));
-    formPanel.add(cmbRarity);
-    formPanel.add(new JLabel("Cargas:"));
+    formPanel.add(new JLabel("Charges:"));
     formPanel.add(txtCharges);
+    formPanel.add(new JLabel("Rarity:"));
+    formPanel.add(cmbRarity);
 
     JPanel buttonsPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
 
-    JButton btnSave = new JButton("Salvar");
+    JButton btnSave = new JButton("Save");
     btnSave.addActionListener(e -> save());
 
-    JButton btnCancel = new JButton("Cancelar");
+    JButton btnCancel = new JButton("Cancel");
     btnCancel.addActionListener(e -> dispose());
 
     buttonsPanel.add(btnSave);
@@ -61,7 +61,7 @@ public class ItemFormView extends JFrame {
     add(formPanel, BorderLayout.CENTER);
     add(buttonsPanel, BorderLayout.SOUTH);
 
-    setSize(500, 300);
+    setSize(500, 350);
     setLocationRelativeTo(null);
 
     if (editingItem != null) {
@@ -72,38 +72,34 @@ public class ItemFormView extends JFrame {
   private void fillForm(Item item) {
     txtName.setText(item.getName());
     txtDescription.setText(item.getDescription());
-    cmbRarity.setSelectedItem(item.getRarity());
     txtCharges.setText(String.valueOf(item.getCharges()));
+    cmbRarity.setSelectedItem(item.getRarity());
   }
 
   private void save() {
-    int charges;
-    try {
-      charges = Integer.parseInt(txtCharges.getText().trim());
-    } catch (NumberFormatException ex) {
-      showError("Charges must be a valid whole number (e.g. 24).");
-      return;
-    }
-
     try {
       String name = txtName.getText();
       String description = txtDescription.getText();
+      int charges = Integer.parseInt(txtCharges.getText().trim());
       Rarity rarity = (Rarity) cmbRarity.getSelectedItem();
 
+      boolean saved;
       if (editingItem != null) {
         Item item = new Item(
             editingItem.getId(),
             name, description, charges, rarity,
             editingItem.getAddons());
-
-        if (!itemService.update(item)) {
+        saved = itemService.update(item);
+        if (!saved) {
           showError("Could not update the item.");
           return;
         }
       } else {
-        Item item = new Item(name, description, charges, rarity, new ArrayList<>());
-
-        if (!itemService.create(item)) {
+        Item item = new Item(
+            name, description, charges, rarity,
+            new ArrayList<>());
+        saved = itemService.create(item);
+        if (!saved) {
           showError("Could not create the item.");
           return;
         }
@@ -120,6 +116,8 @@ public class ItemFormView extends JFrame {
       }
       dispose();
 
+    } catch (NumberFormatException ex) {
+      showError("Charges must be a valid number.");
     } catch (IllegalArgumentException ex) {
       showError(ex.getMessage());
     }

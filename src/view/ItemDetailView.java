@@ -23,12 +23,12 @@ public class ItemDetailView extends JFrame {
   private final JLabel lblId = new JLabel();
   private final JLabel lblName = new JLabel();
   private final JLabel lblDescription = new JLabel();
-  private final JLabel lblRarity = new JLabel();
   private final JLabel lblCharges = new JLabel();
+  private final JLabel lblRarity = new JLabel();
   private final JLabel lblAddons = new JLabel();
 
   public ItemDetailView(ItemService itemService, Item item, ItemListView listView) {
-    super("Detalhes do Item");
+    super("Item Details");
 
     this.itemService = itemService;
     this.item = item;
@@ -36,21 +36,21 @@ public class ItemDetailView extends JFrame {
 
     JPanel fieldsPanel = new JPanel(new GridLayout(0, 2, 10, 5));
     addRow(fieldsPanel, "ID:", lblId);
-    addRow(fieldsPanel, "Nome:", lblName);
-    addRow(fieldsPanel, "Descrição:", lblDescription);
-    addRow(fieldsPanel, "Raridade:", lblRarity);
-    addRow(fieldsPanel, "Cargas:", lblCharges);
+    addRow(fieldsPanel, "Name:", lblName);
+    addRow(fieldsPanel, "Description:", lblDescription);
+    addRow(fieldsPanel, "Charges:", lblCharges);
+    addRow(fieldsPanel, "Rarity:", lblRarity);
     addRow(fieldsPanel, "Addons:", lblAddons);
 
     JPanel buttonsPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
 
-    JButton btnEdit = new JButton("Editar");
+    JButton btnEdit = new JButton("Edit");
     btnEdit.addActionListener(e -> openEditForm());
 
-    JButton btnDelete = new JButton("Excluir");
+    JButton btnDelete = new JButton("Delete");
     btnDelete.addActionListener(e -> deleteItem());
 
-    JButton btnBack = new JButton("Voltar");
+    JButton btnBack = new JButton("Back");
     btnBack.addActionListener(e -> dispose());
 
     buttonsPanel.add(btnEdit);
@@ -81,8 +81,8 @@ public class ItemDetailView extends JFrame {
     lblId.setText(String.valueOf(item.getId()));
     lblName.setText(item.getName());
     lblDescription.setText(item.getDescription());
-    lblRarity.setText(String.valueOf(item.getRarity()));
     lblCharges.setText(String.valueOf(item.getCharges()));
+    lblRarity.setText(String.valueOf(item.getRarity()));
 
     String addons = item.getAddons().stream()
         .map(ItemAddon::getName)

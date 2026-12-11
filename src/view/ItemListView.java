@@ -29,7 +29,7 @@ public class ItemListView extends JFrame {
     this.itemService = itemService;
 
     tableModel = new DefaultTableModel(
-        new Object[] { "ID", "Nome", "Raridade", "Cargas" }, 0) {
+        new Object[] { "ID", "Name", "Charges", "Rarity" }, 0) {
       @Override
       public boolean isCellEditable(int row, int column) {
         return false;
@@ -39,7 +39,6 @@ public class ItemListView extends JFrame {
     table = new JTable(tableModel);
     table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
-    // Duplo clique abre os detalhes
     table.addMouseListener(new MouseAdapter() {
       @Override
       public void mouseClicked(MouseEvent e) {
@@ -51,16 +50,16 @@ public class ItemListView extends JFrame {
 
     JPanel buttonsPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
 
-    JButton btnNew = new JButton("Novo Item");
+    JButton btnNew = new JButton("New Item");
     btnNew.addActionListener(e -> openCreateForm());
 
-    JButton btnDetails = new JButton("Ver Detalhes");
+    JButton btnDetails = new JButton("View Details");
     btnDetails.addActionListener(e -> openDetails());
 
-    JButton btnRefresh = new JButton("Atualizar");
+    JButton btnRefresh = new JButton("Refresh");
     btnRefresh.addActionListener(e -> refresh());
 
-    JButton btnClose = new JButton("Fechar");
+    JButton btnClose = new JButton("Close");
     btnClose.addActionListener(e -> dispose());
 
     buttonsPanel.add(btnNew);
@@ -86,8 +85,8 @@ public class ItemListView extends JFrame {
       tableModel.addRow(new Object[] {
           item.getId(),
           item.getName(),
-          item.getRarity(),
-          item.getCharges()
+          item.getCharges(),
+          item.getRarity()
       });
     }
   }
