@@ -1,3 +1,4 @@
+package app;
 import javax.swing.SwingUtilities;
 
 import dao.DaoFactory;
@@ -13,7 +14,7 @@ import service.SurvivorPerkService;
 import service.SurvivorService;
 import view.MainView;
 
-public class main {
+public class Main {
   public static void main(String[] args) {
     SwingUtilities.invokeLater(() -> {
       DaoFactory factory = DaoFactory.getDaoFactory();
