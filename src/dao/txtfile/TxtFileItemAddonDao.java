@@ -23,8 +23,8 @@ public class TxtFileItemAddonDao extends TxtFileGenericDao implements ItemAddonD
     super(FILE_PATH);
   }
 
-  private void saveOnFile(ArrayList<ItemAddon> addons) {
-    DbWrapper.handle(() -> {
+  private boolean saveOnFile(ArrayList<ItemAddon> addons) {
+    return DbWrapper.handle(() -> {
       try (PrintWriter pw = new PrintWriter(
         Files.newBufferedWriter(
           Paths.get(TxtDataBasePath.ITEM_ADDON),
@@ -45,9 +45,9 @@ public class TxtFileItemAddonDao extends TxtFileGenericDao implements ItemAddonD
         if (pw.checkError()) {
           throw new IOException("Error while saving item addons.");
         }
-      }
 
-      return null;
+        return true;
+      }
     });
   }
 
@@ -127,8 +127,7 @@ public class TxtFileItemAddonDao extends TxtFileGenericDao implements ItemAddonD
     addon.setId(getNewId(addons));
     addons.add(addon);
 
-    saveOnFile(addons);
-    return true;
+    return saveOnFile(addons);
   }
 
   @Override
@@ -142,8 +141,7 @@ public class TxtFileItemAddonDao extends TxtFileGenericDao implements ItemAddonD
     for (int i = 0; i < addons.size(); i++) {
       if (addons.get(i).getId() == updatedAddon.getId()) {
         addons.set(i, updatedAddon);
-        saveOnFile(addons);
-        return true;
+        return saveOnFile(addons);
       }
     }
 
@@ -157,11 +155,13 @@ public class TxtFileItemAddonDao extends TxtFileGenericDao implements ItemAddonD
     boolean removed = addons.removeIf(addon -> addon.getId() == id);
 
     if (removed) {
+      if (!saveOnFile(addons)) {
+        return false;
+      }
+
       DaoFactory.getDaoFactory()
         .getItemItemAddonDao()
         .deleteByAddonId(id);
-
-      saveOnFile(addons);
     }
 
     return removed;

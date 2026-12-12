@@ -19,8 +19,8 @@ public class TxtFileItemItemAddonDao extends TxtFileGenericDao implements ItemIt
     super(FILE_PATH);
   }
 
-  private void saveOnFile(ArrayList<String[]> relations) {
-    DbWrapper.handle(() -> {
+  private boolean saveOnFile(ArrayList<String[]> relations) {
+    return DbWrapper.handle(() -> {
       try (PrintWriter pw = new PrintWriter(
         Files.newBufferedWriter(
           Paths.get(TxtDataBasePath.ITEM_ITEM_ADDON),
@@ -36,9 +36,9 @@ public class TxtFileItemItemAddonDao extends TxtFileGenericDao implements ItemIt
         if (pw.checkError()) {
           throw new IOException("Error while saving item-addon relations.");
         }
-      }
 
-      return null;
+        return true;
+      }
     });
   }
 

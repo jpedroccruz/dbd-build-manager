@@ -130,7 +130,9 @@ public class TxtFileItemDao extends TxtFileGenericDao implements ItemDao {
     item.setId(getNewId(items));
     items.add(item);
 
-    saveOnFile(items);
+    if (!saveOnFile(items)) {
+      return false;
+    }
 
     DaoFactory.getDaoFactory()
       .getItemItemAddonDao()
@@ -156,7 +158,10 @@ public class TxtFileItemDao extends TxtFileGenericDao implements ItemDao {
     for (int i = 0; i < items.size(); i++) {
       if (items.get(i).getId() == updatedItem.getId()) {
         items.set(i, updatedItem);
-        saveOnFile(items);
+
+        if (!saveOnFile(items)) {
+          return false;
+        }
 
         DaoFactory.getDaoFactory()
           .getItemItemAddonDao()
@@ -182,11 +187,13 @@ public class TxtFileItemDao extends TxtFileGenericDao implements ItemDao {
     boolean removed = items.removeIf(item -> item.getId() == id);
 
     if (removed) {
+      if (!saveOnFile(items)) {
+        return false;
+      }
+
       DaoFactory.getDaoFactory()
         .getItemItemAddonDao()
         .deleteByItemId(id);
-
-      saveOnFile(items);
     }
 
     return removed;
