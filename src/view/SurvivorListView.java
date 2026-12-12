@@ -17,11 +17,22 @@ import javax.swing.table.DefaultTableModel;
 
 import model.Survivor;
 import service.SurvivorService;
+import util.ErrorHandler;
 
 public class SurvivorListView extends JFrame {
   private final SurvivorService survivorService;
   private final DefaultTableModel tableModel;
   private final JTable table;
+
+  private boolean loadFailed = false;
+
+  @Override
+  public void setVisible(boolean visible) {
+    if (visible && loadFailed) {
+      return;
+    }
+    super.setVisible(visible);
+  }
 
   public SurvivorListView(SurvivorService survivorService) {
     super("Survivors");
@@ -79,32 +90,43 @@ public class SurvivorListView extends JFrame {
   }
 
   public void refresh() {
-    tableModel.setRowCount(0);
+    try {
+      tableModel.setRowCount(0);
 
-    ArrayList<Survivor> survivors = survivorService.listAll();
-    for (Survivor survivor : survivors) {
-      tableModel.addRow(new Object[] {
-          survivor.getId(),
-          survivor.getName(),
-          survivor.getChapter(),
-          survivor.isDLCCharacter() ? "Sim" : "Não"
-      });
+      ArrayList<Survivor> survivors = survivorService.listAll();
+      for (Survivor survivor : survivors) {
+        tableModel.addRow(new Object[] {
+            survivor.getId(),
+            survivor.getName(),
+            survivor.getChapter(),
+            survivor.isDLCCharacter() ? "Sim" : "Não"
+        });
+      }
+    } catch (Exception ex) {
+      loadFailed = true;
+      showError(ErrorHandler.handle(ex));
     }
   }
 
   private Survivor getSelectedSurvivor() {
-    int row = table.getSelectedRow();
-    if (row < 0) {
-      JOptionPane.showMessageDialog(
-          this,
-          "Select a survivor from the list.",
-          "Warning",
-          JOptionPane.WARNING_MESSAGE);
+    try {
+      int row = table.getSelectedRow();
+      if (row < 0) {
+        JOptionPane.showMessageDialog(
+            this,
+            "Select a survivor from the list.",
+            "Warning",
+            JOptionPane.WARNING_MESSAGE);
+        return null;
+      }
+
+      int id = (Integer) tableModel.getValueAt(row, 0);
+      return survivorService.findById(id);
+    } catch (Exception ex) {
+      loadFailed = true;
+      showError(ErrorHandler.handle(ex));
       return null;
     }
-
-    int id = (Integer) tableModel.getValueAt(row, 0);
-    return survivorService.findById(id);
   }
 
   private void openCreateForm() {
@@ -116,5 +138,13 @@ public class SurvivorListView extends JFrame {
     if (survivor != null) {
       new SurvivorDetailView(survivorService, survivor, this).setVisible(true);
     }
+  }
+
+  private void showError(String message) {
+    JOptionPane.showMessageDialog(
+        this,
+        message,
+        "Error",
+        JOptionPane.ERROR_MESSAGE);
   }
 }

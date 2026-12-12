@@ -18,7 +18,7 @@ import service.KillerPerkService;
 import service.KillerService;
 import service.SurvivorPerkService;
 import service.SurvivorService;
-import util.exceptions.BusinessException;
+import util.ErrorHandler;
 
 public class PerkDetailView extends JFrame {
   private final KillerPerkService killerPerkService;
@@ -86,42 +86,46 @@ public class PerkDetailView extends JFrame {
   }
 
   public void refreshDetails() {
-    lblType.setText(killerMode ? "Killer" : "Survivor");
+    try {
+      lblType.setText(killerMode ? "Killer" : "Survivor");
 
-    if (killerMode) {
-      KillerPerk perk = killerPerkService.findById(perkId);
-      if (perk == null) {
-        setEmptyLabels();
-        return;
-      }
+      if (killerMode) {
+        KillerPerk perk = killerPerkService.findById(perkId);
+        if (perk == null) {
+          setEmptyLabels();
+          return;
+        }
 
-      lblId.setText(String.valueOf(perk.getId()));
-      lblName.setText(perk.getName());
-      lblDescription.setText(perk.getDescription());
+        lblId.setText(String.valueOf(perk.getId()));
+        lblName.setText(perk.getName());
+        lblDescription.setText(perk.getDescription());
 
-      if (perk.getKillerId() == null) {
-        lblOwner.setText("Nenhum");
+        if (perk.getKillerId() == null) {
+          lblOwner.setText("Nenhum");
+        } else {
+          Killer owner = killerService.findById(perk.getKillerId());
+          lblOwner.setText(owner == null ? "-" : owner.getName());
+        }
       } else {
-        Killer owner = killerService.findById(perk.getKillerId());
-        lblOwner.setText(owner == null ? "-" : owner.getName());
-      }
-    } else {
-      SurvivorPerk perk = survivorPerkService.findById(perkId);
-      if (perk == null) {
-        setEmptyLabels();
-        return;
-      }
+        SurvivorPerk perk = survivorPerkService.findById(perkId);
+        if (perk == null) {
+          setEmptyLabels();
+          return;
+        }
 
-      lblId.setText(String.valueOf(perk.getId()));
-      lblName.setText(perk.getName());
-      lblDescription.setText(perk.getDescription());
+        lblId.setText(String.valueOf(perk.getId()));
+        lblName.setText(perk.getName());
+        lblDescription.setText(perk.getDescription());
 
-      if (perk.getSurvivorId() == null) {
-        lblOwner.setText("Nenhum");
-      } else {
-        Survivor owner = survivorService.findById(perk.getSurvivorId());
-        lblOwner.setText(owner == null ? "-" : owner.getName());
+        if (perk.getSurvivorId() == null) {
+          lblOwner.setText("Nenhum");
+        } else {
+          Survivor owner = survivorService.findById(perk.getSurvivorId());
+          lblOwner.setText(owner == null ? "-" : owner.getName());
+        }
       }
+    } catch (Exception ex) {
+      showError(ErrorHandler.handle(ex));
     }
   }
 
@@ -173,12 +177,20 @@ public class PerkDetailView extends JFrame {
             "Error",
             JOptionPane.ERROR_MESSAGE);
       }
-    } catch (BusinessException ex) {
+    } catch (Exception ex) {
       JOptionPane.showMessageDialog(
           this,
-          ex.getMessage(),
+          ErrorHandler.handle(ex),
           "Error",
           JOptionPane.ERROR_MESSAGE);
     }
+  }
+
+  private void showError(String message) {
+    JOptionPane.showMessageDialog(
+        this,
+        message,
+        "Error",
+        JOptionPane.ERROR_MESSAGE);
   }
 }

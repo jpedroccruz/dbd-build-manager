@@ -17,7 +17,7 @@ import javax.swing.JTextField;
 
 import model.Survivor;
 import service.SurvivorService;
-import util.exceptions.BusinessException;
+import util.ErrorHandler;
 
 public class SurvivorFormView extends JFrame {
   private final SurvivorService survivorService;
@@ -123,8 +123,8 @@ public class SurvivorFormView extends JFrame {
       }
       dispose();
 
-    } catch (BusinessException ex) {
-      showError(ex.getMessage());
+    } catch (Exception ex) {
+      showError(ErrorHandler.handle(ex));
     }
   }
 

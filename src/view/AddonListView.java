@@ -29,6 +29,7 @@ import service.ItemAddonService;
 import service.ItemService;
 import service.PowerAddonService;
 import service.PowerService;
+import util.ErrorHandler;
 
 public class AddonListView extends JFrame {
   private final PowerAddonService powerAddonService;
@@ -38,6 +39,16 @@ public class AddonListView extends JFrame {
   private final DefaultTableModel tableModel;
   private final JTable table;
   private boolean killerMode = true;
+
+  private boolean loadFailed = false;
+
+  @Override
+  public void setVisible(boolean visible) {
+    if (visible && loadFailed) {
+      return;
+    }
+    super.setVisible(visible);
+  }
 
   public AddonListView(PowerAddonService powerAddonService, ItemAddonService itemAddonService,
       PowerService powerService, ItemService itemService) {
@@ -120,42 +131,47 @@ public class AddonListView extends JFrame {
   }
 
   public void refresh() {
-    tableModel.setRowCount(0);
-    table.getColumnModel().getColumn(3).setHeaderValue(killerMode ? "Power" : "Items");
-    table.getTableHeader().repaint();
+    try {
+      tableModel.setRowCount(0);
+      table.getColumnModel().getColumn(3).setHeaderValue(killerMode ? "Power" : "Items");
+      table.getTableHeader().repaint();
 
-    if (killerMode) {
-      Map<Integer, String> owners = new HashMap<>();
-      for (Power power : powerService.listAll()) {
-        owners.put(power.getId(), power.getName());
+      if (killerMode) {
+        Map<Integer, String> owners = new HashMap<>();
+        for (Power power : powerService.listAll()) {
+          owners.put(power.getId(), power.getName());
+        }
+        for (PowerAddon addon : powerAddonService.listAll()) {
+          tableModel.addRow(new Object[] {
+              addon.getId(),
+              addon.getName(),
+              addon.getRarity(),
+              owners.getOrDefault(addon.getPowerId(), "-")
+          });
+        }
+      } else {
+        Map<Integer, String> owners = new HashMap<>();
+        for (Item item : itemService.listAll()) {
+          owners.put(item.getId(), item.getName());
+        }
+        for (ItemAddon addon : itemAddonService.listAll()) {
+          ArrayList<Integer> itemIds = itemAddonService.listItemIdsByAddonId(addon.getId());
+          String ownerNames = itemIds.isEmpty()
+              ? "Nenhum"
+              : itemIds.stream()
+                  .map(id -> owners.getOrDefault(id, "-"))
+                  .collect(Collectors.joining(", "));
+          tableModel.addRow(new Object[] {
+              addon.getId(),
+              addon.getName(),
+              addon.getRarity(),
+              ownerNames
+          });
+        }
       }
-      for (PowerAddon addon : powerAddonService.listAll()) {
-        tableModel.addRow(new Object[] {
-            addon.getId(),
-            addon.getName(),
-            addon.getRarity(),
-            owners.getOrDefault(addon.getPowerId(), "-")
-        });
-      }
-    } else {
-      Map<Integer, String> owners = new HashMap<>();
-      for (Item item : itemService.listAll()) {
-        owners.put(item.getId(), item.getName());
-      }
-      for (ItemAddon addon : itemAddonService.listAll()) {
-        ArrayList<Integer> itemIds = itemAddonService.listItemIdsByAddonId(addon.getId());
-        String ownerNames = itemIds.isEmpty()
-            ? "Nenhum"
-            : itemIds.stream()
-                .map(id -> owners.getOrDefault(id, "-"))
-                .collect(Collectors.joining(", "));
-        tableModel.addRow(new Object[] {
-            addon.getId(),
-            addon.getName(),
-            addon.getRarity(),
-            ownerNames
-        });
-      }
+    } catch (Exception ex) {
+      loadFailed = true;
+      showError(ErrorHandler.handle(ex));
     }
   }
 
@@ -184,5 +200,13 @@ public class AddonListView extends JFrame {
       new AddonDetailView(powerAddonService, itemAddonService, powerService, itemService,
           killerMode, addonId, this).setVisible(true);
     }
+  }
+
+  private void showError(String message) {
+    JOptionPane.showMessageDialog(
+        this,
+        message,
+        "Error",
+        JOptionPane.ERROR_MESSAGE);
   }
 }

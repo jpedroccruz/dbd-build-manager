@@ -5,7 +5,7 @@ import javax.swing.*;
 
 import model.*;
 import model.base.Build;
-import util.exceptions.BusinessException;
+import util.ErrorHandler;
 
 public class BuildDetailView extends JFrame {
   private final BuildListView listView;
@@ -46,31 +46,35 @@ public class BuildDetailView extends JFrame {
   }
 
   private void refreshDetails() {
-    Build fresh = build instanceof SurvivorBuild
-        ? listView.survivorBuildService.findById(build.getId())
-        : listView.killerBuildService.findById(build.getId());
-    if (fresh != null) build = fresh;
+    try {
+      Build fresh = build instanceof SurvivorBuild
+          ? listView.survivorBuildService.findById(build.getId())
+          : listView.killerBuildService.findById(build.getId());
+      if (fresh != null) build = fresh;
 
-    fields.removeAll();
-    addRow("ID:", String.valueOf(build.getId()));
-    addRow("Título:", build.getTitle());
-    addRow("Descrição:", build.getDescription());
+      fields.removeAll();
+      addRow("ID:", String.valueOf(build.getId()));
+      addRow("Título:", build.getTitle());
+      addRow("Descrição:", build.getDescription());
 
-    if (build instanceof SurvivorBuild sb) {
-      Survivor s = listView.survivorService.findById(sb.getSurvivorId());
-      Item item = listView.itemService.findById(sb.getItemId());
-      addRow("Survivor:", s == null ? "-" : s.getName());
-      addRow("Item:", item == null ? "-" : item.getName());
-      addRow("Perks:", String.join(", ", sb.getPerks().stream().map(p -> p.getName()).toList()));
-      addRow("Addons:", String.join(", ", sb.getAddons().stream().map(a -> a.getName()).toList()));
-    } else if (build instanceof KillerBuild kb) {
-      Killer k = listView.killerService.findById(kb.getKillerId());
-      addRow("Killer:", k == null ? "-" : k.getName());
-      addRow("Perks:", String.join(", ", kb.getPerks().stream().map(p -> p.getName()).toList()));
-      addRow("Addons:", String.join(", ", kb.getAddons().stream().map(a -> a.getName()).toList()));
+      if (build instanceof SurvivorBuild sb) {
+        Survivor s = listView.survivorService.findById(sb.getSurvivorId());
+        Item item = listView.itemService.findById(sb.getItemId());
+        addRow("Survivor:", s == null ? "-" : s.getName());
+        addRow("Item:", item == null ? "-" : item.getName());
+        addRow("Perks:", String.join(", ", sb.getPerks().stream().map(p -> p.getName()).toList()));
+        addRow("Addons:", String.join(", ", sb.getAddons().stream().map(a -> a.getName()).toList()));
+      } else if (build instanceof KillerBuild kb) {
+        Killer k = listView.killerService.findById(kb.getKillerId());
+        addRow("Killer:", k == null ? "-" : k.getName());
+        addRow("Perks:", String.join(", ", kb.getPerks().stream().map(p -> p.getName()).toList()));
+        addRow("Addons:", String.join(", ", kb.getAddons().stream().map(a -> a.getName()).toList()));
+      }
+      fields.revalidate();
+      fields.repaint();
+    } catch (Exception ex) {
+      showError(ErrorHandler.handle(ex));
     }
-    fields.revalidate();
-    fields.repaint();
   }
 
   private void deleteBuild() {
@@ -91,8 +95,16 @@ public class BuildDetailView extends JFrame {
         JOptionPane.showMessageDialog(this, "Could not delete the build.",
             "Error", JOptionPane.ERROR_MESSAGE);
       }
-    } catch (BusinessException ex) {
-      JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+    } catch (Exception ex) {
+      JOptionPane.showMessageDialog(this, ErrorHandler.handle(ex), "Error", JOptionPane.ERROR_MESSAGE);
     }
+  }
+
+  private void showError(String message) {
+    JOptionPane.showMessageDialog(
+        this,
+        message,
+        "Error",
+        JOptionPane.ERROR_MESSAGE);
   }
 }

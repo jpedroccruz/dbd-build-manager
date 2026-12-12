@@ -14,7 +14,7 @@ import javax.swing.JPanel;
 import model.Killer;
 import model.KillerPerk;
 import service.KillerService;
-import util.exceptions.BusinessException;
+import util.ErrorHandler;
 
 public class KillerDetailView extends JFrame {
   private final KillerService killerService;
@@ -86,37 +86,41 @@ public class KillerDetailView extends JFrame {
   }
 
   public void refreshDetails() {
-    Killer fresh = killerService.findById(killer.getId());
-    if (fresh != null) {
-      killer = fresh;
+    try {
+      Killer fresh = killerService.findById(killer.getId());
+      if (fresh != null) {
+        killer = fresh;
+      }
+
+      lblId.setText(String.valueOf(killer.getId()));
+      lblName.setText(killer.getName());
+      lblDescription.setText(killer.getDescription());
+      lblLore.setText(killer.getLore());
+      lblChapter.setText(killer.getChapter());
+      lblDlc.setText(killer.isDLCCharacter() ? "Sim" : "Não");
+      lblDifficulty.setText(String.valueOf(killer.getDifficulty()));
+      lblSpeed.setText(String.valueOf(killer.getSpeed()));
+
+      if (killer.getPower() != null) {
+        lblPowerName.setText(killer.getPower().getName());
+        lblPowerDescription.setText(killer.getPower().getDescription());
+        lblPowerCooldown.setText(
+            killer.getPower().getCooldown() == null
+                ? "-"
+                : String.valueOf(killer.getPower().getCooldown()));
+      } else {
+        lblPowerName.setText("-");
+        lblPowerDescription.setText("-");
+        lblPowerCooldown.setText("-");
+      }
+
+      String perks = killer.getPerks().stream()
+          .map(KillerPerk::getName)
+          .collect(Collectors.joining(", "));
+      lblPerks.setText(perks.isEmpty() ? "-" : perks);
+    } catch (Exception ex) {
+      showError(ErrorHandler.handle(ex));
     }
-
-    lblId.setText(String.valueOf(killer.getId()));
-    lblName.setText(killer.getName());
-    lblDescription.setText(killer.getDescription());
-    lblLore.setText(killer.getLore());
-    lblChapter.setText(killer.getChapter());
-    lblDlc.setText(killer.isDLCCharacter() ? "Sim" : "Não");
-    lblDifficulty.setText(String.valueOf(killer.getDifficulty()));
-    lblSpeed.setText(String.valueOf(killer.getSpeed()));
-
-    if (killer.getPower() != null) {
-      lblPowerName.setText(killer.getPower().getName());
-      lblPowerDescription.setText(killer.getPower().getDescription());
-      lblPowerCooldown.setText(
-          killer.getPower().getCooldown() == null
-              ? "-"
-              : String.valueOf(killer.getPower().getCooldown()));
-    } else {
-      lblPowerName.setText("-");
-      lblPowerDescription.setText("-");
-      lblPowerCooldown.setText("-");
-    }
-
-    String perks = killer.getPerks().stream()
-        .map(KillerPerk::getName)
-        .collect(Collectors.joining(", "));
-    lblPerks.setText(perks.isEmpty() ? "-" : perks);
   }
 
   private void openEditForm() {
@@ -155,12 +159,20 @@ public class KillerDetailView extends JFrame {
             "Error",
             JOptionPane.ERROR_MESSAGE);
       }
-    } catch (BusinessException ex) {
+    } catch (Exception ex) {
       JOptionPane.showMessageDialog(
           this,
-          ex.getMessage(),
+          ErrorHandler.handle(ex),
           "Error",
           JOptionPane.ERROR_MESSAGE);
     }
+  }
+
+  private void showError(String message) {
+    JOptionPane.showMessageDialog(
+        this,
+        message,
+        "Error",
+        JOptionPane.ERROR_MESSAGE);
   }
 }

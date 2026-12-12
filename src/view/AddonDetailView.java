@@ -20,7 +20,7 @@ import service.ItemAddonService;
 import service.ItemService;
 import service.PowerAddonService;
 import service.PowerService;
-import util.exceptions.BusinessException;
+import util.ErrorHandler;
 
 public class AddonDetailView extends JFrame {
   private final PowerAddonService powerAddonService;
@@ -90,34 +90,38 @@ public class AddonDetailView extends JFrame {
   }
 
   public void refreshDetails() {
-    lblType.setText(killerMode ? "Killer" : "Survivor");
+    try {
+      lblType.setText(killerMode ? "Killer" : "Survivor");
 
-    if (killerMode) {
-      PowerAddon addon = powerAddonService.findById(addonId);
-      if (addon == null) {
-        setEmptyLabels();
-        return;
+      if (killerMode) {
+        PowerAddon addon = powerAddonService.findById(addonId);
+        if (addon == null) {
+          setEmptyLabels();
+          return;
+        }
+
+        lblId.setText(String.valueOf(addon.getId()));
+        lblName.setText(addon.getName());
+        lblDescription.setText(addon.getDescription());
+        lblRarity.setText(String.valueOf(addon.getRarity()));
+
+        Power owner = powerService.findById(addon.getPowerId());
+        lblOwner.setText(owner == null ? "-" : owner.getName());
+      } else {
+        ItemAddon addon = itemAddonService.findById(addonId);
+        if (addon == null) {
+          setEmptyLabels();
+          return;
+        }
+
+        lblId.setText(String.valueOf(addon.getId()));
+        lblName.setText(addon.getName());
+        lblDescription.setText(addon.getDescription());
+        lblRarity.setText(String.valueOf(addon.getRarity()));
+        lblOwner.setText(itemNamesOf(addonId));
       }
-
-      lblId.setText(String.valueOf(addon.getId()));
-      lblName.setText(addon.getName());
-      lblDescription.setText(addon.getDescription());
-      lblRarity.setText(String.valueOf(addon.getRarity()));
-
-      Power owner = powerService.findById(addon.getPowerId());
-      lblOwner.setText(owner == null ? "-" : owner.getName());
-    } else {
-      ItemAddon addon = itemAddonService.findById(addonId);
-      if (addon == null) {
-        setEmptyLabels();
-        return;
-      }
-
-      lblId.setText(String.valueOf(addon.getId()));
-      lblName.setText(addon.getName());
-      lblDescription.setText(addon.getDescription());
-      lblRarity.setText(String.valueOf(addon.getRarity()));
-      lblOwner.setText(itemNamesOf(addonId));
+    } catch (Exception ex) {
+      showError(ErrorHandler.handle(ex));
     }
   }
 
@@ -183,12 +187,20 @@ public class AddonDetailView extends JFrame {
             "Error",
             JOptionPane.ERROR_MESSAGE);
       }
-    } catch (BusinessException ex) {
+    } catch (Exception ex) {
       JOptionPane.showMessageDialog(
           this,
-          ex.getMessage(),
+          ErrorHandler.handle(ex),
           "Error",
           JOptionPane.ERROR_MESSAGE);
     }
+  }
+
+  private void showError(String message) {
+    JOptionPane.showMessageDialog(
+        this,
+        message,
+        "Error",
+        JOptionPane.ERROR_MESSAGE);
   }
 }

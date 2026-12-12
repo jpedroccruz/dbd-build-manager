@@ -26,6 +26,7 @@ import service.ItemAddonService;
 import service.ItemService;
 import service.PowerAddonService;
 import service.PowerService;
+import util.ErrorHandler;
 import util.exceptions.BusinessException;
 
 public class AddonFormView extends JFrame {
@@ -89,27 +90,31 @@ public class AddonFormView extends JFrame {
     formPanel.add(new JLabel("Raridade:"));
     formPanel.add(cmbRarity);
 
-    if (killerMode) {
-      // Todo addon de killer pertence obrigatoriamente a um power: sem opcao "Nenhum"
-      for (Power power : powerService.listAll()) {
-        cmbPower.addItem(new PowerItem(power.getId(), power.getName()));
+    try {
+      if (killerMode) {
+        // Todo addon de killer pertence obrigatoriamente a um power: sem opcao "Nenhum"
+        for (Power power : powerService.listAll()) {
+          cmbPower.addItem(new PowerItem(power.getId(), power.getName()));
+        }
+        formPanel.add(new JLabel("Power:"));
+        formPanel.add(cmbPower);
+      } else {
+        JPanel itemsPanel = new JPanel();
+        itemsPanel.setLayout(new BoxLayout(itemsPanel, BoxLayout.Y_AXIS));
+        ArrayList<Item> items = itemService.listAll();
+        if (items.isEmpty()) {
+          itemsPanel.add(new JLabel("Nenhum item cadastrado"));
+        }
+        for (Item item : items) {
+          JCheckBox checkBox = new JCheckBox(item.getName());
+          itemsPanel.add(checkBox);
+          itemChecks.add(new ItemCheck(item.getId(), checkBox));
+        }
+        formPanel.add(new JLabel("Items:"));
+        formPanel.add(new JScrollPane(itemsPanel));
       }
-      formPanel.add(new JLabel("Power:"));
-      formPanel.add(cmbPower);
-    } else {
-      JPanel itemsPanel = new JPanel();
-      itemsPanel.setLayout(new BoxLayout(itemsPanel, BoxLayout.Y_AXIS));
-      ArrayList<Item> items = itemService.listAll();
-      if (items.isEmpty()) {
-        itemsPanel.add(new JLabel("Nenhum item cadastrado"));
-      }
-      for (Item item : items) {
-        JCheckBox checkBox = new JCheckBox(item.getName());
-        itemsPanel.add(checkBox);
-        itemChecks.add(new ItemCheck(item.getId(), checkBox));
-      }
-      formPanel.add(new JLabel("Items:"));
-      formPanel.add(new JScrollPane(itemsPanel));
+    } catch (Exception ex) {
+      showError(ErrorHandler.handle(ex));
     }
 
     JPanel buttonsPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
@@ -136,28 +141,32 @@ public class AddonFormView extends JFrame {
   }
 
   private void fillForm() {
-    if (killerMode) {
-      PowerAddon addon = powerAddonService.findById(editingId);
-      if (addon == null)
-        return;
+    try {
+      if (killerMode) {
+        PowerAddon addon = powerAddonService.findById(editingId);
+        if (addon == null)
+          return;
 
-      txtName.setText(addon.getName());
-      txtDescription.setText(addon.getDescription());
-      cmbRarity.setSelectedItem(addon.getRarity());
-      selectPower(addon.getPowerId());
-    } else {
-      ItemAddon addon = itemAddonService.findById(editingId);
-      if (addon == null)
-        return;
+        txtName.setText(addon.getName());
+        txtDescription.setText(addon.getDescription());
+        cmbRarity.setSelectedItem(addon.getRarity());
+        selectPower(addon.getPowerId());
+      } else {
+        ItemAddon addon = itemAddonService.findById(editingId);
+        if (addon == null)
+          return;
 
-      txtName.setText(addon.getName());
-      txtDescription.setText(addon.getDescription());
-      cmbRarity.setSelectedItem(addon.getRarity());
+        txtName.setText(addon.getName());
+        txtDescription.setText(addon.getDescription());
+        cmbRarity.setSelectedItem(addon.getRarity());
 
-      ArrayList<Integer> linkedItemIds = itemAddonService.listItemIdsByAddonId(editingId);
-      for (ItemCheck itemCheck : itemChecks) {
-        itemCheck.checkBox.setSelected(linkedItemIds.contains(itemCheck.itemId));
+        ArrayList<Integer> linkedItemIds = itemAddonService.listItemIdsByAddonId(editingId);
+        for (ItemCheck itemCheck : itemChecks) {
+          itemCheck.checkBox.setSelected(linkedItemIds.contains(itemCheck.itemId));
+        }
       }
+    } catch (Exception ex) {
+      showError(ErrorHandler.handle(ex));
     }
   }
 
@@ -219,8 +228,8 @@ public class AddonFormView extends JFrame {
       }
       dispose();
 
-    } catch (BusinessException ex) {
-      showError(ex.getMessage());
+    } catch (Exception ex) {
+      showError(ErrorHandler.handle(ex));
     }
   }
 

@@ -17,11 +17,22 @@ import javax.swing.table.DefaultTableModel;
 
 import model.Item;
 import service.ItemService;
+import util.ErrorHandler;
 
 public class ItemListView extends JFrame {
   private final ItemService itemService;
   private final DefaultTableModel tableModel;
   private final JTable table;
+
+  private boolean loadFailed = false;
+
+  @Override
+  public void setVisible(boolean visible) {
+    if (visible && loadFailed) {
+      return;
+    }
+    super.setVisible(visible);
+  }
 
   public ItemListView(ItemService itemService) {
     super("Items");
@@ -78,32 +89,43 @@ public class ItemListView extends JFrame {
   }
 
   public void refresh() {
-    tableModel.setRowCount(0);
+    try {
+      tableModel.setRowCount(0);
 
-    ArrayList<Item> items = itemService.listAll();
-    for (Item item : items) {
-      tableModel.addRow(new Object[] {
-          item.getId(),
-          item.getName(),
-          item.getCharges(),
-          item.getRarity()
-      });
+      ArrayList<Item> items = itemService.listAll();
+      for (Item item : items) {
+        tableModel.addRow(new Object[] {
+            item.getId(),
+            item.getName(),
+            item.getCharges(),
+            item.getRarity()
+        });
+      }
+    } catch (Exception ex) {
+      loadFailed = true;
+      showError(ErrorHandler.handle(ex));
     }
   }
 
   private Item getSelectedItem() {
-    int row = table.getSelectedRow();
-    if (row < 0) {
-      JOptionPane.showMessageDialog(
-          this,
-          "Select an item from the list.",
-          "Warning",
-          JOptionPane.WARNING_MESSAGE);
+    try {
+      int row = table.getSelectedRow();
+      if (row < 0) {
+        JOptionPane.showMessageDialog(
+            this,
+            "Select an item from the list.",
+            "Warning",
+            JOptionPane.WARNING_MESSAGE);
+        return null;
+      }
+
+      int id = (Integer) tableModel.getValueAt(row, 0);
+      return itemService.findById(id);
+    } catch (Exception ex) {
+      loadFailed = true;
+      showError(ErrorHandler.handle(ex));
       return null;
     }
-
-    int id = (Integer) tableModel.getValueAt(row, 0);
-    return itemService.findById(id);
   }
 
   private void openCreateForm() {
@@ -115,5 +137,13 @@ public class ItemListView extends JFrame {
     if (item != null) {
       new ItemDetailView(itemService, item, this).setVisible(true);
     }
+  }
+
+  private void showError(String message) {
+    JOptionPane.showMessageDialog(
+        this,
+        message,
+        "Error",
+        JOptionPane.ERROR_MESSAGE);
   }
 }

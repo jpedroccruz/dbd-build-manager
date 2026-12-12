@@ -14,7 +14,7 @@ import javax.swing.JPanel;
 import model.Item;
 import model.ItemAddon;
 import service.ItemService;
-import util.exceptions.BusinessException;
+import util.ErrorHandler;
 
 public class ItemDetailView extends JFrame {
   private final ItemService itemService;
@@ -74,21 +74,25 @@ public class ItemDetailView extends JFrame {
   }
 
   public void refreshDetails() {
-    Item fresh = itemService.findById(item.getId());
-    if (fresh != null) {
-      item = fresh;
+    try {
+      Item fresh = itemService.findById(item.getId());
+      if (fresh != null) {
+        item = fresh;
+      }
+
+      lblId.setText(String.valueOf(item.getId()));
+      lblName.setText(item.getName());
+      lblDescription.setText(item.getDescription());
+      lblCharges.setText(String.valueOf(item.getCharges()));
+      lblRarity.setText(String.valueOf(item.getRarity()));
+
+      String addons = item.getAddons().stream()
+          .map(ItemAddon::getName)
+          .collect(Collectors.joining(", "));
+      lblAddons.setText(addons.isEmpty() ? "-" : addons);
+    } catch (Exception ex) {
+      showError(ErrorHandler.handle(ex));
     }
-
-    lblId.setText(String.valueOf(item.getId()));
-    lblName.setText(item.getName());
-    lblDescription.setText(item.getDescription());
-    lblCharges.setText(String.valueOf(item.getCharges()));
-    lblRarity.setText(String.valueOf(item.getRarity()));
-
-    String addons = item.getAddons().stream()
-        .map(ItemAddon::getName)
-        .collect(Collectors.joining(", "));
-    lblAddons.setText(addons.isEmpty() ? "-" : addons);
   }
 
   private void openEditForm() {
@@ -127,12 +131,20 @@ public class ItemDetailView extends JFrame {
             "Error",
             JOptionPane.ERROR_MESSAGE);
       }
-    } catch (BusinessException ex) {
+    } catch (Exception ex) {
       JOptionPane.showMessageDialog(
           this,
-          ex.getMessage(),
+          ErrorHandler.handle(ex),
           "Error",
           JOptionPane.ERROR_MESSAGE);
     }
+  }
+
+  private void showError(String message) {
+    JOptionPane.showMessageDialog(
+        this,
+        message,
+        "Error",
+        JOptionPane.ERROR_MESSAGE);
   }
 }

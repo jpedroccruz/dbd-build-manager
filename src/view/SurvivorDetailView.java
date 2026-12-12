@@ -14,7 +14,7 @@ import javax.swing.JPanel;
 import model.Survivor;
 import model.SurvivorPerk;
 import service.SurvivorService;
-import util.exceptions.BusinessException;
+import util.ErrorHandler;
 
 public class SurvivorDetailView extends JFrame {
   private final SurvivorService survivorService;
@@ -76,22 +76,26 @@ public class SurvivorDetailView extends JFrame {
   }
 
   public void refreshDetails() {
-    Survivor fresh = survivorService.findById(survivor.getId());
-    if (fresh != null) {
-      survivor = fresh;
+    try {
+      Survivor fresh = survivorService.findById(survivor.getId());
+      if (fresh != null) {
+        survivor = fresh;
+      }
+
+      lblId.setText(String.valueOf(survivor.getId()));
+      lblName.setText(survivor.getName());
+      lblDescription.setText(survivor.getDescription());
+      lblLore.setText(survivor.getLore());
+      lblChapter.setText(survivor.getChapter());
+      lblDlc.setText(survivor.isDLCCharacter() ? "Sim" : "Não");
+
+      String perks = survivor.getPerks().stream()
+          .map(SurvivorPerk::getName)
+          .collect(Collectors.joining(", "));
+      lblPerks.setText(perks.isEmpty() ? "-" : perks);
+    } catch (Exception ex) {
+      showError(ErrorHandler.handle(ex));
     }
-
-    lblId.setText(String.valueOf(survivor.getId()));
-    lblName.setText(survivor.getName());
-    lblDescription.setText(survivor.getDescription());
-    lblLore.setText(survivor.getLore());
-    lblChapter.setText(survivor.getChapter());
-    lblDlc.setText(survivor.isDLCCharacter() ? "Sim" : "Não");
-
-    String perks = survivor.getPerks().stream()
-        .map(SurvivorPerk::getName)
-        .collect(Collectors.joining(", "));
-    lblPerks.setText(perks.isEmpty() ? "-" : perks);
   }
 
   private void openEditForm() {
@@ -130,12 +134,20 @@ public class SurvivorDetailView extends JFrame {
             "Error",
             JOptionPane.ERROR_MESSAGE);
       }
-    } catch (BusinessException ex) {
+    } catch (Exception ex) {
       JOptionPane.showMessageDialog(
           this,
-          ex.getMessage(),
+          ErrorHandler.handle(ex),
           "Error",
           JOptionPane.ERROR_MESSAGE);
     }
+  }
+
+  private void showError(String message) {
+    JOptionPane.showMessageDialog(
+        this,
+        message,
+        "Error",
+        JOptionPane.ERROR_MESSAGE);
   }
 }

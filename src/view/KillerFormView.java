@@ -19,7 +19,7 @@ import model.Killer;
 import model.Power;
 import model.enums.Difficulty;
 import service.KillerService;
-import util.exceptions.BusinessException;
+import util.ErrorHandler;
 
 public class KillerFormView extends JFrame {
   private final KillerService killerService;
@@ -181,8 +181,8 @@ public class KillerFormView extends JFrame {
       }
       dispose();
 
-    } catch (BusinessException ex) {
-      showError(ex.getMessage());
+    } catch (Exception ex) {
+      showError(ErrorHandler.handle(ex));
     }
   }
 

@@ -7,7 +7,7 @@ import javax.swing.*;
 
 import model.*;
 import model.base.Build;
-import util.exceptions.BusinessException;
+import util.ErrorHandler;
 
 public class BuildFormView extends JFrame {
   // Item de combo/lista: mostra o nome e guarda o objeto
@@ -38,8 +38,12 @@ public class BuildFormView extends JFrame {
     this.editing = build;
     this.onSuccess = onSuccess;
 
-    for (Item i : listView.itemService.listAll())
-      cmbItem.addItem(new Option(i.getId(), i.getName(), i));
+    try {
+      for (Item i : listView.itemService.listAll())
+        cmbItem.addItem(new Option(i.getId(), i.getName(), i));
+    } catch (Exception ex) {
+      showError(ErrorHandler.handle(ex));
+    }
     cmbType.setSelectedIndex(survivor ? 1 : 0);
     cmbType.setEnabled(editing == null); // o tipo não muda na edição
 
@@ -92,23 +96,27 @@ public class BuildFormView extends JFrame {
 
   // Recarrega personagens, perks e addons conforme o tipo
   private void loadType() {
-    cmbOwner.removeAllItems();
-    perkModel.clear();
-    Map<Integer, Option> perks = new LinkedHashMap<>(); // sem repetição
-    if (isSurvivor()) {
-      for (Survivor s : listView.survivorService.listAll()) {
-        cmbOwner.addItem(new Option(s.getId(), s.getName(), s));
-        for (SurvivorPerk p : s.getPerks()) perks.put(p.getId(), new Option(p.getId(), p.getName(), p));
+    try {
+      cmbOwner.removeAllItems();
+      perkModel.clear();
+      Map<Integer, Option> perks = new LinkedHashMap<>(); // sem repetição
+      if (isSurvivor()) {
+        for (Survivor s : listView.survivorService.listAll()) {
+          cmbOwner.addItem(new Option(s.getId(), s.getName(), s));
+          for (SurvivorPerk p : s.getPerks()) perks.put(p.getId(), new Option(p.getId(), p.getName(), p));
+        }
+      } else {
+        for (Killer k : listView.killerService.listAll()) {
+          cmbOwner.addItem(new Option(k.getId(), k.getName(), k));
+          for (KillerPerk p : k.getPerks()) perks.put(p.getId(), new Option(p.getId(), p.getName(), p));
+        }
       }
-    } else {
-      for (Killer k : listView.killerService.listAll()) {
-        cmbOwner.addItem(new Option(k.getId(), k.getName(), k));
-        for (KillerPerk p : k.getPerks()) perks.put(p.getId(), new Option(p.getId(), p.getName(), p));
-      }
+      perks.values().forEach(perkModel::addElement);
+      cmbItem.setEnabled(isSurvivor());
+      loadAddons();
+    } catch (Exception ex) {
+      showError(ErrorHandler.handle(ex));
     }
-    perks.values().forEach(perkModel::addElement);
-    cmbItem.setEnabled(isSurvivor());
-    loadAddons();
   }
 
   private void loadAddons() {
@@ -192,8 +200,8 @@ public class BuildFormView extends JFrame {
       JOptionPane.showMessageDialog(this, "Build saved successfully!");
       onSuccess.run();
       dispose();
-    } catch (BusinessException ex) {
-      showError(ex.getMessage());
+    } catch (Exception ex) {
+      showError(ErrorHandler.handle(ex));
     }
   }
 

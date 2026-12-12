@@ -7,6 +7,7 @@ import javax.swing.table.DefaultTableModel;
 import model.*;
 import model.base.Build;
 import service.*;
+import util.ErrorHandler;
 
 public class BuildListView extends JFrame {
   final KillerBuildService killerBuildService;
@@ -14,6 +15,16 @@ public class BuildListView extends JFrame {
   final KillerService killerService;
   final SurvivorService survivorService;
   final ItemService itemService;
+
+  private boolean loadFailed = false;
+
+  @Override
+  public void setVisible(boolean visible) {
+    if (visible && loadFailed) {
+      return;
+    }
+    super.setVisible(visible);
+  }
 
   private final JComboBox<String> cmbType = new JComboBox<>(new String[] { "Killer", "Survivor" });
   private final DefaultTableModel tableModel = new DefaultTableModel(
@@ -75,17 +86,22 @@ public class BuildListView extends JFrame {
   }
 
   public void refresh() {
-    tableModel.setRowCount(0);
-    if (isSurvivor()) {
-      for (SurvivorBuild b : survivorBuildService.listAll()) {
-        Survivor s = survivorService.findById(b.getSurvivorId());
-        addRow(b, s == null ? "-" : s.getName());
+    try {
+      tableModel.setRowCount(0);
+      if (isSurvivor()) {
+        for (SurvivorBuild b : survivorBuildService.listAll()) {
+          Survivor s = survivorService.findById(b.getSurvivorId());
+          addRow(b, s == null ? "-" : s.getName());
+        }
+      } else {
+        for (KillerBuild b : killerBuildService.listAll()) {
+          Killer k = killerService.findById(b.getKillerId());
+          addRow(b, k == null ? "-" : k.getName());
+        }
       }
-    } else {
-      for (KillerBuild b : killerBuildService.listAll()) {
-        Killer k = killerService.findById(b.getKillerId());
-        addRow(b, k == null ? "-" : k.getName());
-      }
+    } catch (Exception ex) {
+      loadFailed = true;
+      showError(ErrorHandler.handle(ex));
     }
   }
 
@@ -94,14 +110,27 @@ public class BuildListView extends JFrame {
   }
 
   private void openDetails() {
-    int row = table.getSelectedRow();
-    if (row < 0) {
-      JOptionPane.showMessageDialog(this, "Select a build from the list.",
-          "Warning", JOptionPane.WARNING_MESSAGE);
-      return;
+    try {
+      int row = table.getSelectedRow();
+      if (row < 0) {
+        JOptionPane.showMessageDialog(this, "Select a build from the list.",
+            "Warning", JOptionPane.WARNING_MESSAGE);
+        return;
+      }
+      int id = (Integer) tableModel.getValueAt(row, 0);
+      Build build = isSurvivor() ? survivorBuildService.findById(id) : killerBuildService.findById(id);
+      if (build != null) new BuildDetailView(this, build).setVisible(true);
+    } catch (Exception ex) {
+      loadFailed = true;
+      showError(ErrorHandler.handle(ex));
     }
-    int id = (Integer) tableModel.getValueAt(row, 0);
-    Build build = isSurvivor() ? survivorBuildService.findById(id) : killerBuildService.findById(id);
-    if (build != null) new BuildDetailView(this, build).setVisible(true);
+  }
+
+  private void showError(String message) {
+    JOptionPane.showMessageDialog(
+        this,
+        message,
+        "Error",
+        JOptionPane.ERROR_MESSAGE);
   }
 }

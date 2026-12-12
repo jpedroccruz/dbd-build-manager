@@ -17,11 +17,22 @@ import javax.swing.table.DefaultTableModel;
 
 import model.Killer;
 import service.KillerService;
+import util.ErrorHandler;
 
 public class KillerListView extends JFrame {
   private final KillerService killerService;
   private final DefaultTableModel tableModel;
   private final JTable table;
+
+  private boolean loadFailed = false;
+
+  @Override
+  public void setVisible(boolean visible) {
+    if (visible && loadFailed) {
+      return;
+    }
+    super.setVisible(visible);
+  }
 
   public KillerListView(KillerService killerService) {
     super("Killers");
@@ -79,34 +90,45 @@ public class KillerListView extends JFrame {
   }
 
   public void refresh() {
-    tableModel.setRowCount(0);
+    try {
+      tableModel.setRowCount(0);
 
-    ArrayList<Killer> killers = killerService.listAll();
-    for (Killer killer : killers) {
-      tableModel.addRow(new Object[] {
-          killer.getId(),
-          killer.getName(),
-          killer.getChapter(),
-          killer.getDifficulty(),
-          killer.getSpeed(),
-          killer.isDLCCharacter() ? "Sim" : "Não"
-      });
+      ArrayList<Killer> killers = killerService.listAll();
+      for (Killer killer : killers) {
+        tableModel.addRow(new Object[] {
+            killer.getId(),
+            killer.getName(),
+            killer.getChapter(),
+            killer.getDifficulty(),
+            killer.getSpeed(),
+            killer.isDLCCharacter() ? "Sim" : "Não"
+        });
+      }
+    } catch (Exception ex) {
+      loadFailed = true;
+      showError(ErrorHandler.handle(ex));
     }
   }
 
   private Killer getSelectedKiller() {
-    int row = table.getSelectedRow();
-    if (row < 0) {
-      JOptionPane.showMessageDialog(
-          this,
-          "Select a killer from the list.",
-          "Warning",
-          JOptionPane.WARNING_MESSAGE);
+    try {
+      int row = table.getSelectedRow();
+      if (row < 0) {
+        JOptionPane.showMessageDialog(
+            this,
+            "Select a killer from the list.",
+            "Warning",
+            JOptionPane.WARNING_MESSAGE);
+        return null;
+      }
+
+      int id = (Integer) tableModel.getValueAt(row, 0);
+      return killerService.findById(id);
+    } catch (Exception ex) {
+      loadFailed = true;
+      showError(ErrorHandler.handle(ex));
       return null;
     }
-
-    int id = (Integer) tableModel.getValueAt(row, 0);
-    return killerService.findById(id);
   }
 
   private void openCreateForm() {
@@ -118,5 +140,13 @@ public class KillerListView extends JFrame {
     if (killer != null) {
       new KillerDetailView(killerService, killer, this).setVisible(true);
     }
+  }
+
+  private void showError(String message) {
+    JOptionPane.showMessageDialog(
+        this,
+        message,
+        "Error",
+        JOptionPane.ERROR_MESSAGE);
   }
 }

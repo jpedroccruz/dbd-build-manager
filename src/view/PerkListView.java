@@ -27,6 +27,7 @@ import service.KillerPerkService;
 import service.KillerService;
 import service.SurvivorPerkService;
 import service.SurvivorService;
+import util.ErrorHandler;
 
 public class PerkListView extends JFrame {
   private final KillerPerkService killerPerkService;
@@ -36,6 +37,16 @@ public class PerkListView extends JFrame {
   private final DefaultTableModel tableModel;
   private final JTable table;
   private boolean killerMode = true;
+
+  private boolean loadFailed = false;
+
+  @Override
+  public void setVisible(boolean visible) {
+    if (visible && loadFailed) {
+      return;
+    }
+    super.setVisible(visible);
+  }
 
   public PerkListView(KillerPerkService killerPerkService, SurvivorPerkService survivorPerkService,
       KillerService killerService, SurvivorService survivorService) {
@@ -118,34 +129,39 @@ public class PerkListView extends JFrame {
   }
 
   public void refresh() {
-    tableModel.setRowCount(0);
-    table.getColumnModel().getColumn(2).setHeaderValue(killerMode ? "Killer" : "Survivor");
-    table.getTableHeader().repaint();
+    try {
+      tableModel.setRowCount(0);
+      table.getColumnModel().getColumn(2).setHeaderValue(killerMode ? "Killer" : "Survivor");
+      table.getTableHeader().repaint();
 
-    if (killerMode) {
-      Map<Integer, String> owners = new HashMap<>();
-      for (Killer killer : killerService.listAll()) {
-        owners.put(killer.getId(), killer.getName());
+      if (killerMode) {
+        Map<Integer, String> owners = new HashMap<>();
+        for (Killer killer : killerService.listAll()) {
+          owners.put(killer.getId(), killer.getName());
+        }
+        for (KillerPerk perk : killerPerkService.listAll()) {
+          tableModel.addRow(new Object[] {
+              perk.getId(),
+              perk.getName(),
+              perk.getKillerId() == null ? "Nenhum" : owners.getOrDefault(perk.getKillerId(), "-")
+          });
+        }
+      } else {
+        Map<Integer, String> owners = new HashMap<>();
+        for (Survivor survivor : survivorService.listAll()) {
+          owners.put(survivor.getId(), survivor.getName());
+        }
+        for (SurvivorPerk perk : survivorPerkService.listAll()) {
+          tableModel.addRow(new Object[] {
+              perk.getId(),
+              perk.getName(),
+              perk.getSurvivorId() == null ? "Nenhum" : owners.getOrDefault(perk.getSurvivorId(), "-")
+          });
+        }
       }
-      for (KillerPerk perk : killerPerkService.listAll()) {
-        tableModel.addRow(new Object[] {
-            perk.getId(),
-            perk.getName(),
-            perk.getKillerId() == null ? "Nenhum" : owners.getOrDefault(perk.getKillerId(), "-")
-        });
-      }
-    } else {
-      Map<Integer, String> owners = new HashMap<>();
-      for (Survivor survivor : survivorService.listAll()) {
-        owners.put(survivor.getId(), survivor.getName());
-      }
-      for (SurvivorPerk perk : survivorPerkService.listAll()) {
-        tableModel.addRow(new Object[] {
-            perk.getId(),
-            perk.getName(),
-            perk.getSurvivorId() == null ? "Nenhum" : owners.getOrDefault(perk.getSurvivorId(), "-")
-        });
-      }
+    } catch (Exception ex) {
+      loadFailed = true;
+      showError(ErrorHandler.handle(ex));
     }
   }
 
@@ -174,5 +190,13 @@ public class PerkListView extends JFrame {
       new PerkDetailView(killerPerkService, survivorPerkService, killerService, survivorService,
           killerMode, perkId, this).setVisible(true);
     }
+  }
+
+  private void showError(String message) {
+    JOptionPane.showMessageDialog(
+        this,
+        message,
+        "Error",
+        JOptionPane.ERROR_MESSAGE);
   }
 }
