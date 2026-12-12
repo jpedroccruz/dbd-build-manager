@@ -15,7 +15,8 @@ Um gerenciador de *builds* (conjuntos de vantagens, itens, complementos) desenvo
 * [Pré-requisitos](#-pr%C3%A9-requisitos)
 * [Instalação e Execução](#-instala%C3%A7%C3%A3o-e-execu%C3%A7%C3%A3o)
 * [Estrutura do Projeto](#-estrutura-do-projeto)
-* [Como os Dados São Armazenados](#-como-os-dados-s%C3%A3o-armazenados)
+* [Como os Dados São Armazenados](#-como-os-dados-são-armazenados)
+* [Uso de Inteligência Artificial](#-uso-de-inteligência-artificial)
 * [Contribuição](#-contribuicao)
 * [Licença](#-licen%C3%A7a)
 
@@ -189,6 +190,19 @@ id|name|description|lore|chapter|isDLCCharacter|difficulty|speed|powerId|
 Campos de texto livres (nome, descrição, lore etc.) são "escapados" antes de gravar: quebras de linha viram espaço e `|` é substituído por `/` (ver `util/TxtFileUtil`).
 
 O script `data/generateTxtFiles.sh` recria os arquivos vazios (com cabeçalho) caso você queira começar do zero.
+
+---
+
+## 🤖 Uso de Inteligência Artificial
+
+Este projeto foi desenvolvido com auxílio de ferramentas de IA generativa, de forma **supervisionada e transparente**. O auxílio incluiu:
+
+* **Interface gráfica (Java Swing)** — construção e ajustes das telas (`view/`), tratadas como camada de suporte, pois não são o foco acadêmico do trabalho;
+* **Revisão e correção de código** — identificação e correção de inconsistências na camada de persistência (propagação de retorno das operações de I/O e ordem das operações entre arquivos de dados e de relação);
+* **Refatorações assistidas** — organização de camadas, extração de classes utilitárias e padronização de exceções;
+* **Documentação e infraestrutura** — README, LICENSE e cabeçalhos dos arquivos de banco de dados.
+
+O **foco do trabalho** é de domínio pleno do autor e concentra o aprendizado da disciplina: o padrão **DAO** (interfaces `dao/` que abstraem o acesso a dados e permitem trocar a implementação de armazenamento) e a **criação/abstração das entidades** em POO (herança e classes base em `model/base/`, enums, encapsulamento com validação nos setters e relacionamentos entre entidades nos *services*). A camada de persistência e o modelo de entidades foram revisados, compilados e testados pelo autor.
 
 ---
 
