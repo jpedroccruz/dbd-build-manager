@@ -31,9 +31,9 @@ O aplicativo foi construído como um desktop Java Swing, usando arquivos de text
 
 ## ✨ Funcionalidades
 
-* **Criação de Builds Personalizadas:** Monte combinações completas (4 Perks, Item/Poder, 2 Add-ons e 1 Oferenda) para Killers e Survivors.
+* **Criação de Builds Personalizadas:** Monte combinações completas (até 4 Perks, Item/Poder e 2 Add-ons) para Killers e Survivors.
 * **Separação por Papel:** Suporte dedicado para **Sobreviventes** (*Survivors*) e **Assassinos** (*Killers*).
-* **Sistema de Busca e Filtros:** Encontre rapidamente *perks*, *killers* ou *survivors* por nome, categoria ou palavras-chave na descrição.
+* **Filtros por Tipo:** Alterne entre *Killers*/*Survivors* (e seus respectivos *perks*/add-ons) nas telas de listagem.
 * **Categorização e Tags:** Organize suas *builds* por foco estratégico (ex: *Chase*, *Altruísmo*, *Controle de Mapa*).
 * **Gerenciamento de Personagens:** Cadastro e consulta de Killers e Survivors com atributos (dificuldade, velocidade, capítulo, se é DLC).
 * **Gerenciamento de Poderes:** Cadastro de Powers (Poderes dos Killers) com respectivos Addons.
@@ -58,7 +58,8 @@ O projeto segue o padrão **DAO (Data Access Object)** com separação de camada
 
 * **DAO Pattern:** Abstração do acesso a dados, permitindo troca futura de armazenamento (SQL, JSON, etc.).
 * **Factory Pattern:** `DaoFactory` cria instâncias de `TxtFileDaoFactory` para leitura/gravação em arquivos de texto.
-* **Camada de Model:** Entidades (`Killer`, `Survivor`, `Perk`, `Item`, `Power`) com validações de negócio (ex: máximo de 3 perks por Killer).
+* **Camada de Model:** Entidades (`Killer`, `Survivor`, `Perk`, `Item`, `Power`) com validações de negócio (ex: máximo de 4 perks por build).
+* **Tratamento de Erros:** As operações de I/O das DAOs passam pelo `DbWrapper` (`util/`), que registra a falha e relança como `RuntimeException`; regras de negócio violadas lançam `BusinessException` (`util/exceptions/`), capturada nas views para exibir mensagens ao usuário.
 
 ---
 
@@ -94,17 +95,17 @@ Como é um projeto Java Swing puro, não há dependências externas (NPM/Maven).
 **Opção A: Usando a linha de comando**
 
 ```bash
-# Compilar (o main.java referencia as demais classes via sourcepath)
-javac -sourcepath src -d bin src/main.java
+# Compilar (o Main.java referencia as demais classes via sourcepath)
+javac -sourcepath src -d bin src/app/Main.java
 
-# Executar
-java -cp bin main
+# Executar (a partir da raiz do projeto, onde fica a pasta data/)
+java -cp bin app.Main
 ```
 
 **Opção B: Usando um IDE (IntelliJ IDEA, Eclipse, VS Code)**
 
 1. Abra o projeto na sua IDE favorita.
-2. Execute a classe `src/main.java` (ou `main.MainView`).
+2. Execute a classe `src/app/Main.java`.
 3. A aplicação será aberta em uma janela desktop.
 
 ---
@@ -113,25 +114,25 @@ java -cp bin main
 
 ```text
 dbd-build-manager/
-├── data/                      # Arquivos de banco de dados em texto
+├── data/                      # Arquivos de banco de dados em texto (gerados pelo script)
 │   ├── killer.txt
 │   ├── killer_build.txt
 │   ├── survivor.txt
 │   └── ... (outros arquivos de texto)
 ├── docs/                      # Documentação adicional
-│   ├── dbd.png
 │   ├── uml/
 │   │   ├── dbd_build_manager-classes_diagram.png
 │   │   └── dbd_build_manager-use_case_diagram.png
 │   └── db/
 │       └── dbd.png
 ├── src/                       # Código-fonte Java
-│   ├── dao/                   # Data Access Objects
-│   │   ├── txtfile/           # Implementações específicas de TxtFileDao
-│   │   └── ...
+│   ├── app/                   # Ponto de entrada (Main) — monta DAOs, services e abre a MainView
+│   ├── dao/                   # Interfaces dos Data Access Objects
+│   │   ├── txtfile/           # Implementações de persistência em arquivos de texto
+│   │   └── DaoFactory.java    # Factory das DAOs
 │   ├── model/                 # Classes de domínio (entidades)
-│   │   ├── base/              # Classe base Character
-│   │   ├── enums/             # Enums (Difficulty, etc.)
+│   │   ├── base/              # Classes base (Character, Perk, Addon, Build)
+│   │   ├── enums/             # Enums (Difficulty, Rarity)
 │   │   ├── Item.java
 │   │   ├── Killer.java
 │   │   ├── KillerBuild.java
@@ -140,11 +141,13 @@ dbd-build-manager/
 │   │   ├── PowerAddon.java
 │   │   ├── Survivor.java
 │   │   ├── SurvivorBuild.java
-│   │   ├── SurvivorPerk.java
-│   │   └── ...
-│   ├── service/               # Lógica de negócio
+│   │   └── SurvivorPerk.java
+│   ├── service/               # Lógica de negócio e validações entre entidades
 │   ├── view/                  # Componentes da interface Swing
-│   └── util/                  # Classes auxiliares (ErrorHandler, TxtFileUtil, etc.)
+│   └── util/                  # Classes auxiliares
+│       ├── exceptions/        # BusinessException
+│       ├── DbWrapper.java     # Wrapper de I/O das DAOs
+│       └── TxtFileUtil.java   # Escape de texto para o formato |
 ├── .project                   # Configuração do Eclipse/IDE
 ├── .gitignore
 └── README.md                  # Este arquivo
@@ -154,34 +157,38 @@ dbd-build-manager/
 
 ## 🗄 Como os Dados São Armazenados
 
-O projeto usa **arquivos de texto** como banco de dados local. Cada linha representa um registro com campos separados por `|` (pipe). Os arquivos estão localizados em `data/` e seguem este padrão:
+O projeto usa **arquivos de texto** como banco de dados local. Cada arquivo tem uma **linha de cabeçalho** (ignorada na leitura) seguida de um registro por linha, com campos separados por `|` (pipe). Os arquivos ficam em `data/`:
 
 | Arquivo | Descrição |
 |---------|-----------|
-| `killer.txt` | Dados de Killers (id, nome, descrição, capítulo, dificuldade, velocidade, etc.) |
-| `survivor.txt` | Dados de Survivors |
-| `perk.txt` | Perks (Killer e Survivor) |
-| `item.txt` | Itens |
-| `power.txt` | Powers dos Killers |
-| `killer_build.txt` | Builds de Killers (relação entre killers e perks/addons) |
-| `survivor_build.txt` | Builds de Survivors |
-| `killer_build-perk.txt` | Relação Killer ↔ Perk |
-| `killer_build-addon.txt` | Relação Killer ↔ Addon |
-| `survivor_build-perk.txt` | Relação Survivor ↔ Perk |
-| `survivor_build-addon.txt` | Relação Survivor ↔ Addon |
-| `item-addon.txt` | Addons de Items |
-| `power-addon.txt` | Addons de Powers |
+| `killer.txt` | Killers (id, nome, descrição, lore, capítulo, DLC, dificuldade, velocidade, power) |
+| `survivor.txt` | Survivors (id, nome, descrição, lore, capítulo, DLC) |
+| `power.txt` | Powers dos Killers (id, nome, descrição, cooldown, killer_id) |
+| `power_addon.txt` | Add-ons de Power (id, nome, descrição, raridade, power_id) |
+| `item.txt` | Itens (id, nome, descrição, cargas, raridade) |
+| `item_addon.txt` | Add-ons de Item (id, nome, descrição, raridade) |
+| `item-item_addon.txt` | Relação Item ↔ Add-on de Item |
+| `killer_perk.txt` | Perks de Killer (id, nome, descrição, killer_id) |
+| `survivor_perk.txt` | Perks de Survivor (id, nome, descrição, survivor_id) |
+| `killer_build.txt` | Builds de Killer (id, título, descrição, killer_id) |
+| `killer_build-perk.txt` | Relação Build de Killer ↔ Perk |
+| `killer_build-addon.txt` | Relação Build de Killer ↔ Add-on de Power |
+| `survivor_build.txt` | Builds de Survivor (id, título, descrição, survivor_id, item_id) |
+| `survivor_build-perk.txt` | Relação Build de Survivor ↔ Perk |
+| `survivor_build-addon.txt` | Relação Build de Survivor ↔ Add-on de Item |
 
 ### Formato dos Arquivos
 
-Cada linha segue o padrão `campo1|campo2|campo3|...`. Exemplo de `killer.txt`:
+A primeira linha é o cabeçalho e as demais seguem o padrão `campo1|campo2|campo3|...`. Exemplo de `killer.txt`:
 
 ```text
 id|name|description|lore|chapter|isDLCCharacter|difficulty|speed|powerId|
 1|The Knight|Nightmare with a longsword...|Tarhos Kovacs joined the Guardia Compagnia...|Forged in Fog|false|MODERATE|4.6|1|
 ```
 
-Os scripts de geração estão em `data/generateTxtFiles.sh`.
+Campos de texto livres (nome, descrição, lore etc.) são "escapados" antes de gravar: quebras de linha viram espaço e `|` é substituído por `/` (ver `util/TxtFileUtil`).
+
+O script `data/generateTxtFiles.sh` recria os arquivos vazios (com cabeçalho) caso você queira começar do zero.
 
 ---
 
